@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Customer Account | SoSo The Barber</title>
+</head>
+
+<body>
+    <main>
+        <h1>Create Your Account</h1>
+
+        <p>Join SoSo The Barber and manage your appointments.</p>
+
+        <form method="post">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit">
+                Create Account
+            </button>
+        </form>
+
+        <p>
+            Already have an account?
+            <a href="{% url 'login' %}">Log in</a>
+        </p>
+    </main>
+</body>
+</html>

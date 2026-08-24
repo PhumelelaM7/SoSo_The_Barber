@@ -1,0 +1,76 @@
+# ==============================
+# Python
+# ==============================
+
+# Python cache files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Python virtual environments
+venv/
+.venv/
+env/
+.env/
+ENV/
+
+# ==============================
+# Django
+# ==============================
+
+# Local Django database
+db.sqlite3
+db.sqlite3-journal
+
+# Django collected static files
+staticfiles/
+
+# Uploaded media files
+media/
+
+# Environment variables and secrets
+.env
+*.env
+
+# ==============================
+# IDE / Editor
+# ==============================
+
+# Visual Studio Code
+.vscode/
+
+# PyCharm
+.idea/
+
+# ==============================
+# Operating System
+# ==============================
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# macOS
+.DS_Store
+
+# ==============================
+# Testing / Coverage
+# ==============================
+
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ==============================
+# Logs
+# ==============================
+
+*.log
+
+# ==============================
+# Build / Distribution
+# ==============================
+
+build/
+dist/
+*.egg-info/
