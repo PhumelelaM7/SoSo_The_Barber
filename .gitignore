@@ -80,3 +80,9 @@ dist/
 # ==============================
 
 *.backup
+
+# ==============================
+# Local MariaDB database backups
+# ==============================
+
+*_before_data_import.sql
