@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Page title shown in the browser tab. -->
+    <title>SoSo The Barber</title>
+</head>
+
+<body>
+    <!-- Main website heading. -->
+    <header>
+        <h1>SoSo The Barber</h1>
+    </header>
+
+    <!-- Main content area. -->
+    <main>
+        {% if user.is_authenticated %}
+            <!-- Display confirmation when the user is logged in. -->
+            <h2>Welcome back, {{ user.username }}!</h2>
+
+            <p>
+                You are logged in as
+                <strong>{{ user.get_role_display }}</strong>.
+            </p>
+
+            <!-- Logout action. -->
+            <p>
+                <form method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}
+
+                    <!-- Submit a POST request to Django's logout view. -->
+                    <button type="submit">Logout</button>
+                </form>
+            </p>
+
+        {% else %}
+            <!-- Display options for visitors who are not logged in. -->
+            <h2>Welcome to SoSo The Barber</h2>
+
+            <p>
+                Your barbering experience starts here.
+            </p>
+
+            <p>
+                <a href="{% url 'login' %}">Login</a>
+                |
+                <a href="{% url 'register' %}">Create an Account</a>
+            </p>
+        {% endif %}
+    </main>
+
+    <!-- Website footer. -->
+    <footer>
+        <p>&copy; SoSo The Barber</p>
+    </footer>
+</body>
+</html>

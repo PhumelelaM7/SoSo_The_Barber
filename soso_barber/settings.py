@@ -36,17 +36,19 @@ ALLOWED_HOSTS = []
 # Application definition
 
 INSTALLED_APPS = [
-    'django.contrib.admin',
-    'django.contrib.auth',
-    'django.contrib.contenttypes',
-    'django.contrib.sessions',
-    'django.contrib.messages',
-    'django.contrib.staticfiles',
-    # SoSo The Barber applications.
+    "django.contrib.admin",
+    "django.contrib.auth",
+    "django.contrib.contenttypes",
+    "django.contrib.sessions",
+    "django.contrib.messages",
+    "django.contrib.staticfiles",
+
+    # Project applications.
     "accounts",
-    "services",
     "appointments",
     "locations",
+    "services",
+    "website",
 ]
 
 MIDDLEWARE = [
@@ -136,16 +138,14 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
-STATIC_URL = 'static/'
-
 # Use the application's custom user model for authentication.
 AUTH_USER_MODEL = "accounts.User"
 
 # Redirect users to the login page when authentication is required.
 LOGIN_URL = "/accounts/login/"
 
-# Redirect users here after successful login.
+# Redirect users to the home page after successful login.
 LOGIN_REDIRECT_URL = "/"
 
-# Redirect users here after logout.
+# Redirect users to the home page after logout.
 LOGOUT_REDIRECT_URL = "/"
