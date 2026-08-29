@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Define the character encoding for the page. -->
+    <meta charset="UTF-8">
+
+    <!-- Set the title displayed in the browser tab. -->
+    <title>Customer Dashboard | SoSo The Barber</title>
+</head>
+
+<body>
+    <!-- Main heading for the customer dashboard. -->
+    <h1>Customer Dashboard</h1>
+
+    <!-- Display the customer's first name. -->
+    <p>
+        Welcome, {{ user.first_name }}!
+    </p>
+
+    <!-- Temporary dashboard description. -->
+    <p>
+        This is your SoSo The Barber customer dashboard.
+    </p>
+
+    <!-- Return the customer to the main website. -->
+    <a href="{% url 'home' %}">Back to Home</a>
+</body>
+</html>

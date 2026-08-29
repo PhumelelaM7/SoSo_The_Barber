@@ -149,3 +149,6 @@ LOGIN_REDIRECT_URL = "/"
 
 # Redirect users to the home page after logout.
 LOGOUT_REDIRECT_URL = "/"
+
+# URL used to serve static files during development.
+STATIC_URL = "static/"

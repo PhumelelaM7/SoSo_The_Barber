@@ -2,54 +2,108 @@
 # automatically after successful registration.
 from django.contrib.auth import login
 
+# Import the login_required decorator to protect dashboard views.
+from django.contrib.auth.decorators import login_required
+
 # Import helpers for redirecting and rendering templates.
 from django.shortcuts import redirect, render
 
+# Import the custom User model used by the application.
+from .models import User
+
 # Import the customer registration form.
 from .forms import CustomerRegistrationForm
-
-# Import the customer profile and custom User models.
-from .models import CustomerProfile, User
 
 
 def register_customer(request):
     """Register a new customer account."""
 
-    # Process the submitted registration form.
     if request.method == "POST":
+        # Create the registration form using the submitted data.
         form = CustomerRegistrationForm(request.POST)
 
-        # Continue only when all submitted data passes validation.
         if form.is_valid():
-            # Create the User object without saving it immediately.
-            user = form.save(commit=False)
-
-            # Never accept the customer's role from the browser.
-            # The backend assigns CUSTOMER explicitly.
-            user.role = User.Role.CUSTOMER
-
             # Save the new customer account.
-            user.save()
+            user = form.save()
 
-            # Create the profile associated with the new account.
-            CustomerProfile.objects.create(
-                user=user,
-                phone_number=form.cleaned_data["phone_number"],
-            )
-
-            # Log the newly registered customer into the website.
+            # Log the newly registered customer in automatically.
             login(request, user)
 
-            # Redirect to the home page after successful registration.
-            return redirect("home")
+            # Send the customer to the role-based dashboard.
+            return redirect("dashboard")
 
     else:
         # Display an empty registration form for a new visitor.
         form = CustomerRegistrationForm()
 
-    # Display the registration page with the form.
+    # Display the registration page.
     return render(
         request,
         "accounts/register.html",
         {"form": form},
+    )
+
+
+@login_required
+def dashboard(request):
+    """Send the authenticated user to the correct dashboard."""
+
+    # Send customers to the customer dashboard.
+    if request.user.role == User.Role.CUSTOMER:
+        return redirect("customer_dashboard")
+
+    # Send barbers to the barber dashboard.
+    if request.user.role == User.Role.BARBER:
+        return redirect("barber_dashboard")
+
+    # Send the owner to the owner dashboard.
+    if request.user.role == User.Role.OWNER:
+        return redirect("owner_dashboard")
+
+    # Fail safely if an unexpected role exists.
+    return redirect("home")
+
+
+@login_required
+def customer_dashboard(request):
+    """Display the customer dashboard."""
+
+    # Only customers should access this dashboard.
+    if request.user.role != User.Role.CUSTOMER:
+        return redirect("dashboard")
+
+    # Render the customer dashboard.
+    return render(
+        request,
+        "accounts/customer_dashboard.html",
+    )
+
+
+@login_required
+def barber_dashboard(request):
+    """Display the barber dashboard."""
+
+    # Only barbers should access this dashboard.
+    if request.user.role != User.Role.BARBER:
+        return redirect("dashboard")
+
+    # Render the barber dashboard.
+    return render(
+        request,
+        "accounts/barber_dashboard.html",
+    )
+
+
+@login_required
+def owner_dashboard(request):
+    """Display the owner dashboard."""
+
+    # Only the owner should access this dashboard.
+    if request.user.role != User.Role.OWNER:
+        return redirect("dashboard")
+
+    # Render the owner dashboard.
+    return render(
+        request,
+        "accounts/owner_dashboard.html",
     )
