@@ -20,6 +20,19 @@ class User(AbstractUser):
     )
 
 
+    @property
+    def is_customer(self):
+        return self.role == self.Role.CUSTOMER
+
+    @property
+    def is_barber(self):
+        return self.role == self.Role.BARBER
+
+    @property
+    def is_owner(self):
+        return self.role == self.Role.OWNER
+
+
 class CustomerProfile(models.Model):
     """Store information specific to a customer."""
 
@@ -49,7 +62,7 @@ class CustomerProfile(models.Model):
     def __str__(self):
         """Return the customer's username."""
 
-        return self.user.get_username()
+        return self.user.get_full_name() or self.user.get_username()
 
 
 class BarberProfile(models.Model):
@@ -64,6 +77,12 @@ class BarberProfile(models.Model):
 
     # Stores an optional description of the barber.
     bio = models.TextField(
+        blank=True,
+    )
+
+    # Stores the barber's contact telephone number.
+    phone_number = models.CharField(
+        max_length=20,
         blank=True,
     )
 
@@ -88,4 +107,4 @@ class BarberProfile(models.Model):
     def __str__(self):
         """Return the barber's username."""
 
-        return self.user.get_username()
+        return self.user.get_full_name() or self.user.get_username()

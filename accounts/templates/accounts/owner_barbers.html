@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Barbers | SoSo The Barber{% endblock %}
+{% block content %}
+<section class="section"><div class="container">
+    <h1>Barbers</h1>
+    <div class="actions"><a class="btn btn-primary" href="{% url 'owner_barber_add' %}">Add a barber</a></div>
+    <div class="table-wrap"><table>
+        <thead><tr><th>Name</th><th>Username</th><th>Email</th><th>Phone</th><th>Hired</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+        {% for b in barbers %}
+        <tr>
+            <td data-label="Name">{{ b }}</td>
+            <td data-label="Username">{{ b.user.username }}</td>
+            <td data-label="Email">{{ b.user.email }}</td>
+            <td data-label="Phone">{{ b.phone_number }}</td>
+            <td data-label="Hired">{{ b.hire_date|default:"" }}</td>
+            <td data-label="Status">{% if b.active %}<span class="status status-approved">Active</span>{% else %}<span class="status status-cancelled">Inactive</span>{% endif %}</td>
+            <td class="row-actions"><a class="btn btn-small btn-secondary" href="{% url 'owner_barber_edit' b.pk %}">Edit</a></td>
+        </tr>
+        {% empty %}<tr><td colspan="7" class="muted">No barbers yet.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table></div>
+</div></section>
+{% endblock %}

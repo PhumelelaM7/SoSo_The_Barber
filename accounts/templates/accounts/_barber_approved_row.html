@@ -1,0 +1,10 @@
+<tr{% if a.appointment_date < today %} class="overdue"{% endif %}>
+    <td data-label="Date">{{ a.appointment_date|date:"D j M Y" }}{% if a.appointment_date == today %} <strong>(today)</strong>{% endif %}</td>
+    <td data-label="Time">{{ a.start_time|time:"H:i" }} to {{ a.end_time|time:"H:i" }}</td>
+    <td data-label="Customer">{{ a.customer }}{% if a.customer.phone_number %}<br><small>{{ a.customer.phone_number }}</small>{% endif %}</td>
+    <td data-label="Service">{{ a.service }}</td>
+    <td data-label="Location">{{ a.location }}</td>
+    <td class="row-actions">
+        {% if a.appointment_date <= today %}<form method="post" action="{% url 'barber_update_appointment' a.pk 'complete' %}">{% csrf_token %}<button class="btn btn-small btn-primary">Mark completed</button></form>{% endif %}
+    </td>
+</tr>

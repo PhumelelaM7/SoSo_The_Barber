@@ -60,5 +60,21 @@ urlpatterns = [
         views.owner_dashboard,
         name="owner_dashboard",
     ),
-]
 
+    # Customer profile.
+    path(
+        "customer/profile/",
+        views.customer_profile,
+        name="customer_profile",
+    ),
+
+    # Owner management pages.
+    path("owner/barbers/", views.owner_barbers, name="owner_barbers"),
+    path("owner/barbers/add/", views.owner_barber_add, name="owner_barber_add"),
+    path(
+        "owner/barbers/<int:pk>/edit/",
+        views.owner_barber_edit,
+        name="owner_barber_edit",
+    ),
+    path("owner/customers/", views.owner_customers, name="owner_customers"),
+]

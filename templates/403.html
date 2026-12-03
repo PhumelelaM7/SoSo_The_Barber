@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Not allowed | SoSo The Barber{% endblock %}
+{% block content %}
+<section class="section"><div class="container narrow card">
+    <h1>Not allowed</h1>
+    <p>Your account does not have access to this page.</p>
+    <a class="btn btn-primary" href="{% url 'dashboard' %}">Go to my dashboard</a>
+</div></section>
+{% endblock %}

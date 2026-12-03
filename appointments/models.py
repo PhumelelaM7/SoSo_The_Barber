@@ -81,6 +81,10 @@ class BarberSchedule(models.Model):
     def clean(self):
         """Validate the barber's working hours."""
 
+        # Field errors are reported separately; nothing to compare yet.
+        if self.start_time is None or self.end_time is None:
+            return
+
         shop_open = time(9, 0)
         shop_close = time(18, 0)
 
@@ -187,6 +191,55 @@ class Appointment(models.Model):
             "appointment_date",
             "start_time",
         ]
+
+    # Allowed status changes for each action a barber can take.
+    BARBER_ACTIONS = {
+        "approve": (Status.PENDING, Status.APPROVED),
+        "reject": (Status.PENDING, Status.REJECTED),
+        "complete": (Status.APPROVED, Status.COMPLETED),
+    }
+
+    # Statuses that still hold a time slot and can be cancelled.
+    OPEN_STATUSES = (Status.PENDING, Status.APPROVED)
+
+    @property
+    def can_cancel(self):
+        """Customers can cancel open appointments that have not passed."""
+
+        from django.utils import timezone
+
+        return (
+            self.status in self.OPEN_STATUSES
+            and self.appointment_date >= timezone.localdate()
+        )
+
+    def apply_barber_action(self, action):
+        """Move the appointment to the next status for a barber action.
+
+        Raises ValidationError when the change is not allowed, so an
+        appointment can never jump to an invalid state (FR-103).
+        """
+
+        if action not in self.BARBER_ACTIONS:
+            raise ValidationError("Unknown action.")
+
+        required, new_status = self.BARBER_ACTIONS[action]
+        if self.status != required:
+            raise ValidationError(
+                f"Only {required.label.lower()} appointments can be "
+                f"marked {new_status.label.lower()}."
+            )
+
+        if action == "complete":
+            from django.utils import timezone
+
+            if self.appointment_date > timezone.localdate():
+                raise ValidationError(
+                    "An appointment can only be completed on or after its date."
+                )
+
+        self.status = new_status
+        self.save(update_fields=["status", "updated_at"])
 
     def clean(self):
         """Validate the basic appointment data."""

@@ -1,12 +1,19 @@
-# Import Django's render shortcut for displaying templates.
 from django.shortcuts import render
+
+from locations.models import StoreLocation
+from services.models import Service
 
 
 def home(request):
-    """Display the public SoSo The Barber home page."""
+    """Public home page with the current services and locations."""
 
-    # Render the website's home page template.
     return render(
         request,
         "website/home.html",
+        {
+            "services": Service.objects.filter(is_active=True)
+            .select_related("category")
+            .order_by("category__name", "name")[:8],
+            "locations": StoreLocation.objects.filter(is_active=True),
+        },
     )

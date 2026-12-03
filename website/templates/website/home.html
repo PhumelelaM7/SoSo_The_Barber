@@ -1,59 +1,87 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% extends "base.html" %}
+{% block content %}
 
-    <!-- Page title shown in the browser tab. -->
-    <title>SoSo The Barber</title>
-</head>
+<section id="home" class="hero">
+    <div class="container hero-content">
+        <p class="eyebrow">PRECISION &bull; STYLE &bull; CONFIDENCE</p>
+        <h1>Look Sharp.<br><span>Feel Sharp.</span></h1>
+        <p class="hero-text">Professional barbering built around precision, quality and a style that is uniquely yours.</p>
+        <div class="hero-actions">
+            {% if user.is_authenticated %}
+                {% if user.role == "CUSTOMER" %}
+                    <a href="{% url 'book_appointment' %}" class="btn btn-primary">Book a Haircut</a>
+                {% else %}
+                    <a href="{% url 'dashboard' %}" class="btn btn-primary">Go to Dashboard</a>
+                {% endif %}
+            {% else %}
+                <a href="{% url 'register' %}" class="btn btn-primary">Book Your Haircut</a>
+            {% endif %}
+            <a href="{% url 'service_list' %}" class="btn btn-secondary">View Services</a>
+        </div>
+    </div>
+</section>
 
-<body>
-    <!-- Main website heading. -->
-    <header>
-        <h1>SoSo The Barber</h1>
-    </header>
+<section id="services" class="section">
+    <div class="container">
+        <div class="section-heading">
+            <p class="eyebrow">OUR SERVICES</p>
+            <h2>Built Around <span>Your Style</span></h2>
+            <p>From classic cuts to modern styles, every haircut is finished with attention to detail.</p>
+        </div>
+        <div class="services-grid">
+            {% for service in services %}
+                <article class="service-card">
+                    <div class="service-icon">{{ forloop.counter|stringformat:"02d" }}</div>
+                    <h3>{{ service.name }}</h3>
+                    {% if service.description %}<p>{{ service.description|truncatewords:20 }}</p>{% endif %}
+                    <p class="service-meta">R{{ service.price }} &middot; {{ service.duration_minutes }} min</p>
+                </article>
+            {% empty %}
+                <p class="muted">Services will be listed here soon.</p>
+            {% endfor %}
+        </div>
+        <p class="center"><a href="{% url 'service_list' %}" class="btn btn-secondary">See all services</a></p>
+    </div>
+</section>
 
-    <!-- Main content area. -->
-    <main>
+<section id="about" class="section section-dark">
+    <div class="container about-content">
+        <div class="about-text">
+            <p class="eyebrow">ABOUT SOSO</p>
+            <h2>More Than <span>A Haircut</span></h2>
+            <p>SoSo The Barber is built around the belief that a great haircut is about more than appearance.</p>
+            <p>It's about confidence, consistency and leaving the chair feeling ready for whatever comes next.</p>
+        </div>
+    </div>
+</section>
+
+<section id="locations" class="section">
+    <div class="container">
+        <div class="section-heading">
+            <p class="eyebrow">FIND US</p>
+            <h2>Our <span>Locations</span></h2>
+        </div>
+        <div class="cards">
+            {% for loc in locations %}
+                <article class="card"><h3>{{ loc.name }}</h3><p>{{ loc.address|linebreaksbr }}</p></article>
+            {% empty %}
+                <p class="muted">Locations will be listed here soon.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="cta-section">
+    <div class="container cta-content">
+        <p class="eyebrow">READY FOR YOUR NEXT CUT?</p>
+        <h2>Your Next Look <span>Starts Here.</span></h2>
+        <p>Create your account and book your next appointment with SoSo The Barber.</p>
         {% if user.is_authenticated %}
-            <!-- Display confirmation when the user is logged in. -->
-            <h2>Welcome back, {{ user.username }}!</h2>
-
-            <p>
-                You are logged in as
-                <strong>{{ user.get_role_display }}</strong>.
-            </p>
-
-            <!-- Logout action. -->
-            <p>
-                <form method="post" action="{% url 'logout' %}">
-                    {% csrf_token %}
-
-                    <!-- Submit a POST request to Django's logout view. -->
-                    <button type="submit">Logout</button>
-                </form>
-            </p>
-
+            <a href="{% url 'dashboard' %}" class="btn btn-primary">Go to Dashboard</a>
         {% else %}
-            <!-- Display options for visitors who are not logged in. -->
-            <h2>Welcome to SoSo The Barber</h2>
-
-            <p>
-                Your barbering experience starts here.
-            </p>
-
-            <p>
-                <a href="{% url 'login' %}">Login</a>
-                |
-                <a href="{% url 'register' %}">Create an Account</a>
-            </p>
+            <a href="{% url 'register' %}" class="btn btn-primary">Create Your Account</a>
         {% endif %}
-    </main>
+    </div>
+</section>
 
-    <!-- Website footer. -->
-    <footer>
-        <p>&copy; SoSo The Barber</p>
-    </footer>
-</body>
-</html>
+{% endblock %}

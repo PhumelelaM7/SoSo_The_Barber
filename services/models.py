@@ -38,6 +38,16 @@ class Service(models.Model):
     # Name of the service displayed to customers.
     name = models.CharField(max_length=150)
 
+    # Description shown to customers on the service catalogue (FR-09).
+    description = models.TextField(blank=True)
+
+    # Optional photo shown to customers on the service catalogue (FR-09).
+    image = models.ImageField(
+        upload_to="services/",
+        blank=True,
+        null=True,
+    )
+
     # Category or subcategory that the service belongs to.
     category = models.ForeignKey(
         ServiceCategory,
