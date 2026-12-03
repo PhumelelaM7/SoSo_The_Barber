@@ -37,8 +37,8 @@
                 {% elif user.role == "OWNER" %}
                     <a href="{% url 'owner_dashboard' %}">Dashboard</a>
                     <a href="{% url 'owner_appointments' %}">Appointments</a>
-                    <a href="{% url 'manage_services' %}">Services</a>
-                    <a href="{% url 'manage_locations' %}">Locations</a>
+                    <a href="{% url 'manage_services' %}">Manage Services</a>
+                    <a href="{% url 'manage_locations' %}">Manage Locations</a>
                     <a href="{% url 'owner_barbers' %}">Barbers</a>
                 {% endif %}
                 <form method="post" action="{% url 'logout' %}" class="logout-form">
