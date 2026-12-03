@@ -1,29 +1,45 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <!-- Define the character encoding for the page. -->
-    <meta charset="UTF-8">
+{% extends "base.html" %}
+{% block title %}Barber Dashboard | SoSo The Barber{% endblock %}
+{% block content %}
+<section class="section"><div class="container">
+    <p class="eyebrow">BARBER DASHBOARD</p>
+    <h1>Welcome, {{ user.first_name|default:user.username }}!</h1>
+    <div class="actions">
+        <a class="btn btn-secondary" href="{% url 'barber_schedule' %}">Manage my schedule</a>
+    </div>
 
-    <!-- Set the title displayed in the browser tab. -->
-    <title>Barber Dashboard | SoSo The Barber</title>
-</head>
+    <h2>Waiting for approval ({{ pending|length }})</h2>
+    {% if pending %}
+    <div class="table-wrap"><table>
+        <thead><tr><th>Date</th><th>Time</th><th>Customer</th><th>Service</th><th>Location</th><th>Notes</th><th></th></tr></thead>
+        <tbody>
+        {% for a in pending %}
+        <tr>
+            <td data-label="Date">{{ a.appointment_date|date:"D j M Y" }}</td>
+            <td data-label="Time">{{ a.start_time|time:"H:i" }} to {{ a.end_time|time:"H:i" }}</td>
+            <td data-label="Customer">{{ a.customer }}{% if a.customer.phone_number %}<br><small>{{ a.customer.phone_number }}</small>{% endif %}</td>
+            <td data-label="Service">{{ a.service }}</td>
+            <td data-label="Location">{{ a.location }}</td>
+            <td data-label="Notes"><small>{{ a.customer_notes }}</small></td>
+            <td class="row-actions">
+                <form method="post" action="{% url 'barber_update_appointment' a.pk 'approve' %}">{% csrf_token %}<button class="btn btn-small btn-primary">Approve</button></form>
+                <form method="post" action="{% url 'barber_update_appointment' a.pk 'reject' %}">{% csrf_token %}<button class="btn btn-small btn-danger">Reject</button></form>
+            </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table></div>
+    {% else %}<p class="muted">No booking requests are waiting.</p>{% endif %}
 
-<body>
-    <!-- Main heading for the barber dashboard. -->
-    <h1>Barber Dashboard</h1>
-
-    <!-- Display the barber's first name. -->
-    <p>
-        Welcome, {{ user.first_name }}!
-    </p>
-
-    <!-- Temporary dashboard description. -->
-    <p>
-        This is your SoSo The Barber barber dashboard.
-    </p>
-
-    <!-- Return the barber to the main website. -->
-    <a href="{% url 'home' %}">Back to Home</a>
-</body>
-</html>
-
+    <h2>Upcoming approved appointments</h2>
+    {% if upcoming or overdue %}
+    <div class="table-wrap"><table>
+        <thead><tr><th>Date</th><th>Time</th><th>Customer</th><th>Service</th><th>Location</th><th></th></tr></thead>
+        <tbody>
+        {% for a in overdue %}{% include "accounts/_barber_approved_row.html" %}{% endfor %}
+        {% for a in upcoming %}{% include "accounts/_barber_approved_row.html" %}{% endfor %}
+        </tbody>
+    </table></div>
+    {% else %}<p class="muted">No approved appointments coming up.</p>{% endif %}
+</div></section>
+{% endblock %}

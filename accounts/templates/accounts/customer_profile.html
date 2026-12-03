@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}My Profile | SoSo The Barber{% endblock %}
+{% block content %}
+<section class="section"><div class="container narrow card">
+    <h1>My Profile</h1>
+    <form method="post">
+        {% csrf_token %}
+        {% include "includes/form.html" %}
+        <button type="submit" class="btn btn-primary">Save</button>
+    </form>
+</div></section>
+{% endblock %}

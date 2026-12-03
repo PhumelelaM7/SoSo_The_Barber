@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Services | SoSo The Barber{% endblock %}
+{% block content %}
+<section class="section"><div class="container">
+    <div class="section-heading">
+        <p class="eyebrow">OUR SERVICES</p>
+        <h1>Built Around <span>Your Style</span></h1>
+    </div>
+
+    <form method="get" class="filters">
+        <input type="search" name="q" value="{{ query }}" placeholder="Search services" aria-label="Search services">
+        <select name="category" aria-label="Category">
+            <option value="">All categories</option>
+            {% for c in all_categories %}<option value="{{ c.pk }}"{% if c.pk|stringformat:"s" == category_id %} selected{% endif %}>{{ c.name }}</option>{% endfor %}
+        </select>
+        <button class="btn btn-small btn-secondary">Search</button>
+    </form>
+
+    {% for category in categories %}
+        <h2>{{ category.name }}</h2>
+        <div class="services-grid">
+            {% for service in category.active_services %}
+                <article class="service-card">
+                    {% if service.image %}<img src="{{ service.image.url }}" alt="{{ service.name }}" class="service-image">{% endif %}
+                    <h3>{{ service.name }}</h3>
+                    {% if service.description %}<p>{{ service.description }}</p>{% endif %}
+                    <p class="service-meta">R{{ service.price }} &middot; {{ service.duration_minutes }} min</p>
+                    {% if not user.is_authenticated %}
+                        <a class="btn btn-small btn-primary" href="{% url 'register' %}">Create an account to book</a>
+                    {% elif user.role == "CUSTOMER" %}
+                        <a class="btn btn-small btn-primary" href="{% url 'book_appointment' %}?service={{ service.pk }}">Book</a>
+                    {% endif %}
+                </article>
+            {% endfor %}
+        </div>
+    {% empty %}
+        <p class="muted">No services match your search.</p>
+    {% endfor %}
+</div></section>
+{% endblock %}

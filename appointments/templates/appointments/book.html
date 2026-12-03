@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Book an Appointment | SoSo The Barber{% endblock %}
+{% block content %}
+<section class="section"><div class="container narrow">
+    <p class="eyebrow">BOOK AN APPOINTMENT</p>
+    <h1>Request a booking</h1>
+    <p class="muted">Choose where, what, who and when. Your barber approves the request before it is confirmed.</p>
+
+    <form method="get" class="card">
+        {% include "includes/form.html" %}
+        <button type="submit" class="btn btn-primary">Show available times</button>
+    </form>
+
+    {% if slots is not None %}
+        <div class="card">
+            <h2>Available times</h2>
+            {% if slots %}
+                <form method="post">
+                    {% csrf_token %}
+                    <input type="hidden" name="location" value="{{ form.cleaned_data.location.pk }}">
+                    <input type="hidden" name="service" value="{{ form.cleaned_data.service.pk }}">
+                    <input type="hidden" name="barber" value="{{ form.cleaned_data.barber.pk }}">
+                    <input type="hidden" name="date" value="{{ form.cleaned_data.date|date:'Y-m-d' }}">
+                    <p>{{ form.cleaned_data.service }} ({{ form.cleaned_data.service.duration_minutes }} min, R{{ form.cleaned_data.service.price }}) with {{ form.cleaned_data.barber }} at {{ form.cleaned_data.location }} on {{ form.cleaned_data.date|date:"D j M Y" }}</p>
+                    <div class="slots">
+                        {% for slot in slots %}
+                            <label class="slot"><input type="radio" name="start_time" value="{{ slot|time:'H:i' }}" required> {{ slot|time:"H:i" }}</label>
+                        {% endfor %}
+                    </div>
+                    <div class="field">
+                        <label for="id_customer_notes">Notes for the barber (optional)</label>
+                        {{ notes_form.customer_notes }}
+                    </div>
+                    <button type="submit" class="btn btn-primary">Send booking request</button>
+                </form>
+            {% else %}
+                <p class="muted">No free times for this barber at this location on that day. Try another date or barber.</p>
+            {% endif %}
+        </div>
+    {% endif %}
+</div></section>
+{% endblock %}

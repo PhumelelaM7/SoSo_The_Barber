@@ -1,0 +1,9 @@
+<tr>
+    <td data-label="Date">{{ a.appointment_date|date:"D j M Y" }}</td>
+    <td data-label="Time">{{ a.start_time|time:"H:i" }} to {{ a.end_time|time:"H:i" }}</td>
+    {% if show_customer %}<td data-label="Customer">{{ a.customer }}</td>{% endif %}
+    <td data-label="Barber">{{ a.barber }}</td>
+    <td data-label="Service">{{ a.service }}</td>
+    <td data-label="Location">{{ a.location }}</td>
+    <td data-label="Status"><span class="status status-{{ a.status|lower }}">{{ a.get_status_display }}</span></td>
+</tr>

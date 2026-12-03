@@ -1,28 +1,30 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <!-- Define the character encoding for the page. -->
-    <meta charset="UTF-8">
+{% extends "base.html" %}
+{% block title %}Customer Dashboard | SoSo The Barber{% endblock %}
+{% block content %}
+<section class="section"><div class="container">
+    <p class="eyebrow">CUSTOMER DASHBOARD</p>
+    <h1>Welcome, {{ user.first_name|default:user.username }}!</h1>
 
-    <!-- Set the title displayed in the browser tab. -->
-    <title>Customer Dashboard | SoSo The Barber</title>
-</head>
+    <div class="actions">
+        <a class="btn btn-primary" href="{% url 'book_appointment' %}">Book an appointment</a>
+        <a class="btn btn-secondary" href="{% url 'my_appointments' %}">All my appointments</a>
+        <a class="btn btn-secondary" href="{% url 'customer_profile' %}">My profile</a>
+    </div>
 
-<body>
-    <!-- Main heading for the customer dashboard. -->
-    <h1>Customer Dashboard</h1>
-
-    <!-- Display the customer's first name. -->
-    <p>
-        Welcome, {{ user.first_name }}!
-    </p>
-
-    <!-- Temporary dashboard description. -->
-    <p>
-        This is your SoSo The Barber customer dashboard.
-    </p>
-
-    <!-- Return the customer to the main website. -->
-    <a href="{% url 'home' %}">Back to Home</a>
-</body>
-</html>
+    <h2>Coming up</h2>
+    {% if upcoming %}
+        <div class="cards">
+        {% for a in upcoming %}
+            <article class="card">
+                <h3>{{ a.service }}</h3>
+                <p>{{ a.appointment_date|date:"D j M Y" }}, {{ a.start_time|time:"H:i" }} to {{ a.end_time|time:"H:i" }}</p>
+                <p>With {{ a.barber }} at {{ a.location }}</p>
+                <span class="status status-{{ a.status|lower }}">{{ a.get_status_display }}</span>
+            </article>
+        {% endfor %}
+        </div>
+    {% else %}
+        <p class="muted">You have no upcoming appointments.</p>
+    {% endif %}
+</div></section>
+{% endblock %}

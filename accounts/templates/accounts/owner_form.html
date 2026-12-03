@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} | SoSo The Barber{% endblock %}
+{% block content %}
+<section class="section"><div class="container narrow card">
+    <h1>{{ title }}</h1>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {% include "includes/form.html" %}
+        <button type="submit" class="btn btn-primary">Save</button>
+        <a class="btn btn-secondary" href="{% url back %}">Cancel</a>
+    </form>
+    {% if schedules is not None %}
+        <h2>Schedule</h2>
+        {% if schedules %}
+            <ul class="plain">{% for s in schedules %}<li>{{ s.get_day_of_week_display }}: {{ s.start_time|time:"H:i" }} to {{ s.end_time|time:"H:i" }} at {{ s.location }}{% if not s.is_active %} (inactive){% endif %}</li>{% endfor %}</ul>
+        {% else %}<p class="muted">No working days set yet. The barber adds these from their schedule page.</p>{% endif %}
+    {% endif %}
+</div></section>
+{% endblock %}
