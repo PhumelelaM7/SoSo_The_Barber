@@ -5,6 +5,6 @@
     <td data-label="Service">{{ a.service }}</td>
     <td data-label="Location">{{ a.location }}</td>
     <td class="row-actions">
-        <form method="post" action="{% url 'barber_update_appointment' a.pk 'complete' %}">{% csrf_token %}<button class="btn btn-small btn-primary">Mark completed</button></form>
+        {% if a.appointment_date <= today %}<form method="post" action="{% url 'barber_update_appointment' a.pk 'complete' %}">{% csrf_token %}<button class="btn btn-small btn-primary">Mark completed</button></form>{% endif %}
     </td>
 </tr>

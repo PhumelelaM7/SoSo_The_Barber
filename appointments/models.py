@@ -230,6 +230,14 @@ class Appointment(models.Model):
                 f"marked {new_status.label.lower()}."
             )
 
+        if action == "complete":
+            from django.utils import timezone
+
+            if self.appointment_date > timezone.localdate():
+                raise ValidationError(
+                    "An appointment can only be completed on or after its date."
+                )
+
         self.status = new_status
         self.save(update_fields=["status", "updated_at"])
 

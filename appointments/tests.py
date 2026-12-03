@@ -233,6 +233,15 @@ class BarberActionTests(BookingTestData):
         self.act(appointment, "approve")
         appointment.refresh_from_db()
         self.assertEqual(appointment.status, Appointment.Status.APPROVED)
+        # Not yet: the appointment is in the future.
+        self.act(appointment, "complete")
+        appointment.refresh_from_db()
+        self.assertEqual(appointment.status, Appointment.Status.APPROVED)
+
+        # On the day itself the barber can complete it.
+        Appointment.objects.filter(pk=appointment.pk).update(
+            appointment_date=timezone.localdate()
+        )
         self.act(appointment, "complete")
         appointment.refresh_from_db()
         self.assertEqual(appointment.status, Appointment.Status.COMPLETED)
