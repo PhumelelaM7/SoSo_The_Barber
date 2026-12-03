@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load static %}
 {% block content %}
 
 <section id="home" class="hero">
@@ -53,6 +54,36 @@
             {% endfor %}
         </div>
         <p class="center"><a href="{% url 'service_list' %}" class="btn btn-secondary">See all services</a></p>
+    </div>
+</section>
+
+
+<section id="gallery" class="section">
+    <div class="container">
+        <div class="gold-frame gallery-frame">
+            <div class="section-heading">
+                <p class="eyebrow">From The Chair</p>
+                <h2>Fresh Cuts</h2>
+                <div class="ornament" aria-hidden="true"><span></span></div>
+            </div>
+            <div class="gallery-grid">
+                <figure class="gallery-item gallery-pos-01">
+                    <img src="{% static 'img/gallery/haircut-01.jpg' %}" width="960" height="1200" alt="High-top fade with a crisp temple line" loading="lazy">
+                </figure>
+                <figure class="gallery-item gallery-pos-02">
+                    <img src="{% static 'img/gallery/haircut-02.jpg' %}" width="1080" height="1080" alt="Low skin fade with a short textured top and a shaped beard" loading="lazy">
+                </figure>
+                <figure class="gallery-item gallery-pos-04">
+                    <img src="{% static 'img/gallery/haircut-04.jpg' %}" width="1080" height="1080" alt="Mid fade with a sharp line-up and a short textured crop" loading="lazy">
+                </figure>
+                <figure class="gallery-item gallery-pos-05">
+                    <img src="{% static 'img/gallery/haircut-05.jpg' %}" width="900" height="1200" alt="Skin fade with a sharp line-up and a boxed beard" loading="lazy">
+                </figure>
+            </div>
+            <p class="gallery-actions">
+                <a class="btn btn-secondary" href="https://www.instagram.com/sosodabarber/" target="_blank" rel="noopener">See more on Instagram</a>
+            </p>
+        </div>
     </div>
 </section>
 

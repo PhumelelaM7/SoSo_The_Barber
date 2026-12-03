@@ -568,3 +568,37 @@ tr.overdue td { background: #2a1d10; }
 .footer-links a:hover { color: var(--gold); }
 .footer-bottom { color: var(--muted); font-size: .85rem; border-top: 1px solid #2a2418; margin-top: 1rem; padding-top: .85rem; }
 .footer .ornament { margin: 0 0 1.1rem; }
+
+/* Fresh cuts gallery */
+#gallery { scroll-margin-top: 5.5rem; }
+.gallery-frame { padding: 2.2rem 1.6rem 2rem; }
+.gallery-frame .section-heading { margin-bottom: 1.5rem; }
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: .85rem;
+}
+@media (min-width: 900px) {
+    .gallery-grid { grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+}
+.gallery-item {
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--gold);
+    background: var(--ink);
+    aspect-ratio: 4 / 5;
+}
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform .45s ease;
+}
+.gallery-item:hover img,
+.gallery-item:focus-within img { transform: scale(1.06); }
+.gallery-pos-01 img { object-position: 55% 12%; }
+.gallery-pos-02 img { object-position: 62% 22%; }
+.gallery-pos-04 img { object-position: 38% 20%; }
+.gallery-pos-05 img { object-position: 58% 18%; }
+.gallery-actions { margin: 1.4rem 0 0; text-align: center; }
