@@ -11,8 +11,10 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 """
 
 from pathlib import Path
-from dotenv import load_dotenv
 import os
+
+from django.core.exceptions import ImproperlyConfigured
+from dotenv import load_dotenv
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -25,12 +27,22 @@ load_dotenv(BASE_DIR / ".env")
 # See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-fy4o&8@r)am2@9-h5o!$1+e!mmh&5c#5m#zud*hta7my&+=+lu'
+# The key is read from the environment. A throwaway key is used only when
+# DEBUG is on, so local development works without any setup.
+DEBUG = os.getenv("DEBUG", "True").lower() in ("1", "true", "yes")
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+SECRET_KEY = os.getenv("SECRET_KEY", "")
+if not SECRET_KEY:
+    if not DEBUG:
+        raise ImproperlyConfigured("SECRET_KEY must be set when DEBUG is off.")
+    SECRET_KEY = "django-insecure-local-development-only"
 
-ALLOWED_HOSTS = []
+# Comma separated host names, for example "example.com,www.example.com".
+ALLOWED_HOSTS = [
+    host.strip()
+    for host in os.getenv("ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
+    if host.strip()
+]
 
 
 # Application definition
@@ -66,7 +78,7 @@ ROOT_URLCONF = 'soso_barber.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [BASE_DIR / "templates"],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -84,23 +96,29 @@ WSGI_APPLICATION = 'soso_barber.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases
 
-# Configure Django to use the local MariaDB database.
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.mysql",
-        "NAME": os.getenv("DB_NAME"),
-        "USER": os.getenv("DB_USER"),
-        "PASSWORD": os.getenv("DB_PASSWORD"),
-        "HOST": os.getenv("DB_HOST", "127.0.0.1"),
-        "PORT": os.getenv("DB_PORT", "3306"),
-    },
+# DB_ENGINE selects the database.
+#   mariadb (default): the production database, configured with DB_* values.
+#   sqlite: a local file database for quick development and testing.
+DB_ENGINE = os.getenv("DB_ENGINE", "mariadb").lower()
 
-    # Temporary connection to the old SQLite database.
-    "sqlite_old": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
-    },
-}
+if DB_ENGINE == "sqlite":
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": BASE_DIR / os.getenv("SQLITE_NAME", "db.sqlite3"),
+        },
+    }
+else:
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.mysql",
+            "NAME": os.getenv("DB_NAME"),
+            "USER": os.getenv("DB_USER"),
+            "PASSWORD": os.getenv("DB_PASSWORD"),
+            "HOST": os.getenv("DB_HOST", "127.0.0.1"),
+            "PORT": os.getenv("DB_PORT", "3306"),
+        },
+    }
 
 
 # Password validation
@@ -144,11 +162,24 @@ AUTH_USER_MODEL = "accounts.User"
 # Redirect users to the login page when authentication is required.
 LOGIN_URL = "/accounts/login/"
 
-# Redirect users to the home page after successful login.
-LOGIN_REDIRECT_URL = "/"
+# Send users to their role dashboard after successful login.
+LOGIN_REDIRECT_URL = "dashboard"
 
 # Redirect users to the home page after logout.
 LOGOUT_REDIRECT_URL = "/"
 
 # URL used to serve static files during development.
 STATIC_URL = "static/"
+
+# Project wide static files (the single site stylesheet lives here).
+STATICFILES_DIRS = [BASE_DIR / "static"]
+
+# Folder used by collectstatic in production.
+STATIC_ROOT = BASE_DIR / "staticfiles"
+
+# Uploaded files such as service images.
+MEDIA_URL = "media/"
+MEDIA_ROOT = BASE_DIR / "media"
+
+# Primary key type for new models (matches the existing migrations).
+DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
