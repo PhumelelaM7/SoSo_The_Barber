@@ -25,8 +25,8 @@
     --font-display: "Playfair Display", "Playfair Display SC", Georgia, "Times New Roman", serif;
     --font-mark: "Cinzel", "Playfair Display SC", Georgia, serif;
     --font-label: "Oswald", "Arial Narrow", "Franklin Gothic Medium", "Segoe UI Condensed", sans-serif;
-    --cut: 14px;
-    --frame-gap: 5px;
+    --cut: 20px;
+    --frame-gap: 6px;
 }
 
 * { box-sizing: border-box; }
@@ -87,8 +87,8 @@ h1 span, h2 span { color: var(--cream); }
 
 /* Gold double frame with notched / cut corners */
 .gold-frame {
-    --cut: 14px;
-    --frame-gap: 5px;
+    --cut: 20px;
+    --frame-gap: 6px;
     position: relative;
     background:
         linear-gradient(180deg, rgba(20, 17, 12, .92) 0%, rgba(10, 9, 7, .94) 100%);
@@ -118,16 +118,16 @@ h1 span, h2 span { color: var(--cream); }
 
 .gold-frame::after {
     inset: var(--frame-gap);
-    --cut: 10px;
+    --cut: 14px;
     background:
-        linear-gradient(var(--gold-dark), var(--gold-dark)) top center / calc(100% - 2 * var(--cut)) 1px no-repeat,
-        linear-gradient(var(--gold-dark), var(--gold-dark)) bottom center / calc(100% - 2 * var(--cut)) 1px no-repeat,
-        linear-gradient(var(--gold-dark), var(--gold-dark)) center left / 1px calc(100% - 2 * var(--cut)) no-repeat,
-        linear-gradient(var(--gold-dark), var(--gold-dark)) center right / 1px calc(100% - 2 * var(--cut)) no-repeat,
-        linear-gradient(135deg, transparent calc(50% - .55px), var(--gold-dark) calc(50% - .55px), var(--gold-dark) calc(50% + .55px), transparent calc(50% + .55px)) top left / var(--cut) var(--cut) no-repeat,
-        linear-gradient(-135deg, transparent calc(50% - .55px), var(--gold-dark) calc(50% - .55px), var(--gold-dark) calc(50% + .55px), transparent calc(50% + .55px)) top right / var(--cut) var(--cut) no-repeat,
-        linear-gradient(-45deg, transparent calc(50% - .55px), var(--gold-dark) calc(50% - .55px), var(--gold-dark) calc(50% + .55px), transparent calc(50% + .55px)) bottom right / var(--cut) var(--cut) no-repeat,
-        linear-gradient(45deg, transparent calc(50% - .55px), var(--gold-dark) calc(50% - .55px), var(--gold-dark) calc(50% + .55px), transparent calc(50% + .55px)) bottom left / var(--cut) var(--cut) no-repeat;
+        linear-gradient(var(--gold), var(--gold)) top center / calc(100% - 2 * var(--cut)) 1px no-repeat,
+        linear-gradient(var(--gold), var(--gold)) bottom center / calc(100% - 2 * var(--cut)) 1px no-repeat,
+        linear-gradient(var(--gold), var(--gold)) center left / 1px calc(100% - 2 * var(--cut)) no-repeat,
+        linear-gradient(var(--gold), var(--gold)) center right / 1px calc(100% - 2 * var(--cut)) no-repeat,
+        linear-gradient(135deg, transparent calc(50% - .6px), var(--gold) calc(50% - .6px), var(--gold) calc(50% + .6px), transparent calc(50% + .6px)) top left / var(--cut) var(--cut) no-repeat,
+        linear-gradient(-135deg, transparent calc(50% - .6px), var(--gold) calc(50% - .6px), var(--gold) calc(50% + .6px), transparent calc(50% + .6px)) top right / var(--cut) var(--cut) no-repeat,
+        linear-gradient(-45deg, transparent calc(50% - .6px), var(--gold) calc(50% - .6px), var(--gold) calc(50% + .6px), transparent calc(50% + .6px)) bottom right / var(--cut) var(--cut) no-repeat,
+        linear-gradient(45deg, transparent calc(50% - .6px), var(--gold) calc(50% - .6px), var(--gold) calc(50% + .6px), transparent calc(50% + .6px)) bottom left / var(--cut) var(--cut) no-repeat;
 }
 
 /* Gold divider with a diamond at the centre */
@@ -135,7 +135,7 @@ h1 span, h2 span { color: var(--cream); }
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: .7rem;
+    gap: .75rem;
     margin: .85rem 0 1rem;
     color: var(--gold);
 }
@@ -143,17 +143,18 @@ h1 span, h2 span { color: var(--cream); }
 .ornament::after {
     content: "";
     height: 1px;
-    width: 4.6rem;
-    max-width: 28%;
-    background: linear-gradient(90deg, transparent, var(--gold), var(--gold-soft), var(--gold), transparent);
+    width: 5.2rem;
+    max-width: 32%;
+    background: linear-gradient(90deg, transparent, var(--gold) 20%, var(--gold-soft) 50%, var(--gold) 80%, transparent);
+    opacity: 1;
 }
 .ornament span {
     width: 8px;
     height: 8px;
-    border: 1px solid var(--gold);
-    background: transparent;
+    border: 1px solid var(--gold-soft);
+    background: var(--gold);
     transform: rotate(45deg);
-    box-shadow: 0 0 6px rgba(201, 162, 77, .35);
+    box-shadow: 0 0 8px rgba(201, 162, 77, .55);
     flex: none;
 }
 
@@ -165,6 +166,17 @@ h1 span, h2 span { color: var(--cream); }
     width: 42px;
     flex: none;
     filter: drop-shadow(0 4px 8px rgba(0, 0, 0, .55));
+}
+.hero-frame .pole-stand {
+    align-self: stretch;
+    justify-content: center;
+    height: 100%;
+    min-height: 220px;
+}
+.hero-frame .pole-shaft {
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 200px;
 }
 .pole-shaft {
     width: 16px;
@@ -215,11 +227,14 @@ h1 span, h2 span { color: var(--cream); }
 
 /* Crowns and brand row */
 .crown-icon {
-    color: var(--gold);
+    color: var(--gold-soft);
     flex: none;
     display: block;
-    filter: drop-shadow(0 0 4px rgba(201, 162, 77, .35));
+    width: 26px;
+    height: 17px;
+    filter: drop-shadow(0 0 5px rgba(201, 162, 77, .5));
 }
+.hero-content .crown-icon { width: 30px; height: 20px; }
 .brand-row {
     display: inline-flex;
     align-items: center;
@@ -244,6 +259,7 @@ h1 span, h2 span { color: var(--cream); }
     flex-wrap: nowrap;
     padding: .55rem 0;
     gap: .75rem;
+    width: min(100% - 2rem, 1280px);
 }
 .navbar-main {
     display: flex;
@@ -275,14 +291,14 @@ h1 span, h2 span { color: var(--cream); }
 .shop-sign:hover .logo-word,
 .shop-sign:hover .crown-icon { color: var(--gold-soft); }
 
-.nav-links { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.nav-links { display: flex; align-items: center; gap: .7rem; flex-wrap: wrap; }
 .nav-links a {
     color: var(--cream);
     text-decoration: none;
-    font-size: .78rem;
+    font-size: .72rem;
     font-family: var(--font-label);
     font-weight: 500;
-    letter-spacing: .12em;
+    letter-spacing: .1em;
     text-transform: uppercase;
 }
 .nav-links a:hover { color: var(--gold); }
@@ -345,10 +361,25 @@ h1 span, h2 span { color: var(--cream); }
     letter-spacing: .2em;
 }
 .hero-content h1 {
-    font-size: clamp(2.4rem, 7vw, 4.4rem);
-    letter-spacing: .03em;
+    font-size: clamp(2.6rem, 7.4vw, 4.6rem);
+    letter-spacing: .02em;
     margin: .15rem 0 .15rem;
-    line-height: 1.02;
+    line-height: 1.0;
+    transform: scaleX(.88);
+    transform-origin: left center;
+}
+.hero-content .ornament { justify-content: flex-start; margin: .55rem 0 .35rem; }
+.hero-content .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: .8rem;
+}
+.hero-content .eyebrow::before,
+.hero-content .eyebrow::after {
+    content: "";
+    height: 1px;
+    width: 2.8rem;
+    background: linear-gradient(90deg, var(--gold), var(--gold-soft), var(--gold));
 }
 .hero-text { color: var(--muted); max-width: 520px; font-size: 1.08rem; }
 .hero-actions, .actions { display: flex; gap: .75rem; flex-wrap: wrap; margin: 1.25rem 0; }
@@ -390,7 +421,7 @@ h1 span, h2 span { color: var(--cream); }
 /* Cards and grids */
 .card, .service-card, .stat {
     background: var(--surface);
-    border: 1px solid var(--border);
+    border: 1px solid rgba(201, 162, 77, .42);
     border-radius: 0;
     padding: 1.25rem;
     position: relative;
@@ -428,7 +459,7 @@ h1 span, h2 span { color: var(--cream); }
 a.stat:hover { border-color: var(--gold); background: var(--surface-2); }
 .stat strong {
     display: block;
-    font-size: 1.8rem;
+    font-size: 2rem;
     color: var(--gold-soft);
     font-family: var(--font-display);
     font-weight: 800;
