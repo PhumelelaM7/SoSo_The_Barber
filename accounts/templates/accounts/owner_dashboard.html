@@ -1,9 +1,12 @@
 {% extends "base.html" %}
 {% block title %}Owner Dashboard | SoSo The Barber{% endblock %}
 {% block content %}
-<section class="section"><div class="container">
-    <p class="eyebrow">OWNER DASHBOARD</p>
-    <h1>Business overview</h1>
+<section class="section"><div class="container gold-frame page-frame">
+    <header class="dash-header">
+        <p class="eyebrow">OWNER DASHBOARD</p>
+        <h1>Business overview</h1>
+        <div class="ornament" aria-hidden="true"><span></span></div>
+    </header>
 
     <div class="stats">
         <a class="stat" href="{% url 'owner_appointments' %}?status=PENDING"><strong>{{ counts.pending }}</strong><span>Pending requests</span></a>

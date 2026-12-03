@@ -4,46 +4,59 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}SoSo The Barber{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Oswald:wght@400;500;600;700&family=Playfair+Display:wght@400;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
 
 <header class="navbar">
     <div class="container navbar-container">
-        <a href="{% url 'home' %}" class="logo">SoSo <span>The Barber</span></a>
+        {% include "includes/barber_pole.html" with pole_size="sm" %}
+        <div class="navbar-main">
+            <a href="{% url 'home' %}" class="logo shop-sign">
+                <span class="brand-row">
+                    {% include "includes/crown.html" %}
+                    <span class="logo-word">SoSo The Barber</span>
+                    {% include "includes/crown.html" %}
+                </span>
+            </a>
 
-        <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Open menu">
-        <label for="nav-toggle" class="nav-toggle-label" aria-hidden="true">Menu</label>
+            <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Open menu">
+            <label for="nav-toggle" class="nav-toggle-label" aria-hidden="true">Menu</label>
 
-        <nav class="nav-links" aria-label="Main">
-            <a href="{% url 'home' %}">Home</a>
-            <a href="{% url 'service_list' %}">Services</a>
-            <a href="{% url 'location_list' %}">Locations</a>
+            <nav class="nav-links" aria-label="Main">
+                <a href="{% url 'home' %}">Home</a>
+                <a href="{% url 'service_list' %}">Services</a>
+                <a href="{% url 'location_list' %}">Locations</a>
 
-            {% if user.is_authenticated %}
-                {% if user.role == "CUSTOMER" %}
-                    <a href="{% url 'book_appointment' %}">Book</a>
-                    <a href="{% url 'my_appointments' %}">My Appointments</a>
-                    <a href="{% url 'customer_profile' %}">Profile</a>
-                {% elif user.role == "BARBER" %}
-                    <a href="{% url 'barber_dashboard' %}">Dashboard</a>
-                    <a href="{% url 'barber_schedule' %}">My Schedule</a>
-                {% elif user.role == "OWNER" %}
-                    <a href="{% url 'owner_dashboard' %}">Dashboard</a>
-                    <a href="{% url 'owner_appointments' %}">Appointments</a>
-                    <a href="{% url 'manage_services' %}">Services</a>
-                    <a href="{% url 'manage_locations' %}">Locations</a>
-                    <a href="{% url 'owner_barbers' %}">Barbers</a>
+                {% if user.is_authenticated %}
+                    {% if user.role == "CUSTOMER" %}
+                        <a href="{% url 'book_appointment' %}">Book</a>
+                        <a href="{% url 'my_appointments' %}">My Appointments</a>
+                        <a href="{% url 'customer_profile' %}">Profile</a>
+                    {% elif user.role == "BARBER" %}
+                        <a href="{% url 'barber_dashboard' %}">Dashboard</a>
+                        <a href="{% url 'barber_schedule' %}">My Schedule</a>
+                    {% elif user.role == "OWNER" %}
+                        <a href="{% url 'owner_dashboard' %}">Dashboard</a>
+                        <a href="{% url 'owner_appointments' %}">Appointments</a>
+                        <a href="{% url 'manage_services' %}">Manage Services</a>
+                        <a href="{% url 'manage_locations' %}">Manage Locations</a>
+                        <a href="{% url 'owner_barbers' %}">Barbers</a>
+                    {% endif %}
+                    <form method="post" action="{% url 'logout' %}" class="logout-form">
+                        {% csrf_token %}
+                        <button type="submit" class="nav-button">Logout</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'login' %}">Login</a>
+                    <a href="{% url 'register' %}" class="nav-button">Create Account</a>
                 {% endif %}
-                <form method="post" action="{% url 'logout' %}" class="logout-form">
-                    {% csrf_token %}
-                    <button type="submit" class="nav-button">Logout</button>
-                </form>
-            {% else %}
-                <a href="{% url 'login' %}">Login</a>
-                <a href="{% url 'register' %}" class="nav-button">Create Account</a>
-            {% endif %}
-        </nav>
+            </nav>
+        </div>
+        {% include "includes/barber_pole.html" with pole_size="sm" %}
     </div>
 </header>
 
@@ -60,20 +73,29 @@
 </main>
 
 <footer id="contact" class="footer">
-    <div class="container footer-content">
-        <div class="footer-brand">
-            <a href="{% url 'home' %}" class="logo">SoSo <span>The Barber</span></a>
-            <p>Precision. Style. Confidence.</p>
-        </div>
-        <div class="footer-links">
-            <a href="{% url 'service_list' %}">Services</a>
-            <a href="{% url 'location_list' %}">Locations</a>
-            {% if user.is_authenticated %}
-                <a href="{% url 'dashboard' %}">Dashboard</a>
-            {% else %}
-                <a href="{% url 'login' %}">Login</a>
-                <a href="{% url 'register' %}">Create Account</a>
-            {% endif %}
+    <div class="container">
+        <div class="ornament" aria-hidden="true"><span></span></div>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a href="{% url 'home' %}" class="logo shop-sign">
+                    <span class="brand-row">
+                        {% include "includes/crown.html" %}
+                        <span class="logo-word">SoSo The Barber</span>
+                        {% include "includes/crown.html" %}
+                    </span>
+                </a>
+                <p>Precision. Style. Confidence.</p>
+            </div>
+            <div class="footer-links">
+                <a href="{% url 'service_list' %}">Services</a>
+                <a href="{% url 'location_list' %}">Locations</a>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'dashboard' %}">Dashboard</a>
+                {% else %}
+                    <a href="{% url 'login' %}">Login</a>
+                    <a href="{% url 'register' %}">Create Account</a>
+                {% endif %}
+            </div>
         </div>
     </div>
     <div class="container footer-bottom">

@@ -3,8 +3,9 @@
 {% block content %}
 <section class="section"><div class="container">
     <div class="section-heading">
-        <p class="eyebrow">OUR SERVICES</p>
+        <p class="eyebrow">Our Services</p>
         <h1>Built Around <span>Your Style</span></h1>
+        <div class="ornament" aria-hidden="true"><span></span></div>
     </div>
 
     <form method="get" class="filters">
@@ -22,6 +23,7 @@
             {% for service in category.active_services %}
                 <article class="service-card">
                     {% if service.image %}<img src="{{ service.image.url }}" alt="{{ service.name }}" class="service-image">{% endif %}
+                    <div class="icon-badge">{{ forloop.counter|stringformat:"02d" }}</div>
                     <h3>{{ service.name }}</h3>
                     {% if service.description %}<p>{{ service.description }}</p>{% endif %}
                     <p class="service-meta">R{{ service.price }} &middot; {{ service.duration_minutes }} min</p>
