@@ -2,21 +2,33 @@
 {% block content %}
 
 <section id="home" class="hero">
-    <div class="container hero-content">
-        <p class="eyebrow">PRECISION &bull; STYLE &bull; CONFIDENCE</p>
-        <h1>Look Sharp.<br><span>Feel Sharp.</span></h1>
-        <p class="hero-text">Professional barbering built around precision, quality and a style that is uniquely yours.</p>
-        <div class="hero-actions">
-            {% if user.is_authenticated %}
-                {% if user.role == "CUSTOMER" %}
-                    <a href="{% url 'book_appointment' %}" class="btn btn-primary">Book a Haircut</a>
-                {% else %}
-                    <a href="{% url 'dashboard' %}" class="btn btn-primary">Go to Dashboard</a>
-                {% endif %}
-            {% else %}
-                <a href="{% url 'register' %}" class="btn btn-primary">Book Your Haircut</a>
-            {% endif %}
-            <a href="{% url 'service_list' %}" class="btn btn-secondary">View Services</a>
+    <div class="container">
+        <div class="gold-frame hero-frame">
+            {% include "includes/barber_pole.html" %}
+            <div class="hero-content">
+                <p class="brand-row">
+                    {% include "includes/crown.html" %}
+                    <span class="brand-name">SoSo The Barber</span>
+                    {% include "includes/crown.html" %}
+                </p>
+                <h1>Look Sharp.<br><span>Feel Sharp.</span></h1>
+                <div class="ornament" aria-hidden="true"><span></span></div>
+                <p class="eyebrow">Premium Grooming</p>
+                <p class="hero-text">Professional barbering built around precision, quality and a style that is uniquely yours.</p>
+                <div class="hero-actions">
+                    {% if user.is_authenticated %}
+                        {% if user.role == "CUSTOMER" %}
+                            <a href="{% url 'book_appointment' %}" class="btn btn-primary">Book a Haircut</a>
+                        {% else %}
+                            <a href="{% url 'dashboard' %}" class="btn btn-primary">Go to Dashboard</a>
+                        {% endif %}
+                    {% else %}
+                        <a href="{% url 'register' %}" class="btn btn-primary">Book Your Haircut</a>
+                    {% endif %}
+                    <a href="{% url 'service_list' %}" class="btn btn-secondary">View Services</a>
+                </div>
+            </div>
+            {% include "includes/barber_pole.html" %}
         </div>
     </div>
 </section>
@@ -24,14 +36,15 @@
 <section id="services" class="section">
     <div class="container">
         <div class="section-heading">
-            <p class="eyebrow">OUR SERVICES</p>
+            <p class="eyebrow">Our Services</p>
             <h2>Built Around <span>Your Style</span></h2>
+            <div class="ornament" aria-hidden="true"><span></span></div>
             <p>From classic cuts to modern styles, every haircut is finished with attention to detail.</p>
         </div>
         <div class="services-grid">
             {% for service in services %}
                 <article class="service-card">
-                    <div class="service-icon">{{ forloop.counter|stringformat:"02d" }}</div>
+                    <div class="icon-badge">{{ forloop.counter|stringformat:"02d" }}</div>
                     <h3>{{ service.name }}</h3>
                     {% if service.description %}<p>{{ service.description|truncatewords:20 }}</p>{% endif %}
                     <p class="service-meta">R{{ service.price }} &middot; {{ service.duration_minutes }} min</p>
@@ -47,8 +60,9 @@
 <section id="about" class="section section-dark">
     <div class="container about-content">
         <div class="about-text">
-            <p class="eyebrow">ABOUT SOSO</p>
+            <p class="eyebrow">About SoSo</p>
             <h2>More Than <span>A Haircut</span></h2>
+            <div class="ornament" aria-hidden="true"><span></span></div>
             <p>SoSo The Barber is built around the belief that a great haircut is about more than appearance.</p>
             <p>It's about confidence, consistency and leaving the chair feeling ready for whatever comes next.</p>
         </div>
@@ -58,8 +72,9 @@
 <section id="locations" class="section">
     <div class="container">
         <div class="section-heading">
-            <p class="eyebrow">FIND US</p>
+            <p class="eyebrow">Find Us</p>
             <h2>Our <span>Locations</span></h2>
+            <div class="ornament" aria-hidden="true"><span></span></div>
         </div>
         <div class="cards">
             {% for loc in locations %}
@@ -72,9 +87,10 @@
 </section>
 
 <section class="cta-section">
-    <div class="container cta-content">
-        <p class="eyebrow">READY FOR YOUR NEXT CUT?</p>
+    <div class="container gold-frame cta-content">
+        <p class="eyebrow">Ready For Your Next Cut?</p>
         <h2>Your Next Look <span>Starts Here.</span></h2>
+        <div class="ornament" aria-hidden="true"><span></span></div>
         <p>Create your account and book your next appointment with SoSo The Barber.</p>
         {% if user.is_authenticated %}
             <a href="{% url 'dashboard' %}" class="btn btn-primary">Go to Dashboard</a>
