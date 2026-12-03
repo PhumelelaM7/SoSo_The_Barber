@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Locations | SoSo The Barber{% endblock %}
+{% block content %}
+<section class="section"><div class="container">
+    <div class="section-heading">
+        <p class="eyebrow">FIND US</p>
+        <h1>Our <span>Locations</span></h1>
+    </div>
+    <div class="cards">
+        {% for loc in locations %}
+            <article class="card">
+                <h3>{{ loc.name }}</h3>
+                <p>{{ loc.address|linebreaksbr }}</p>
+                <a href="https://www.google.com/maps/search/?api=1&amp;query={{ loc.latitude }},{{ loc.longitude }}" target="_blank" rel="noopener">Open in maps</a>
+            </article>
+        {% empty %}
+            <p class="muted">No locations listed yet.</p>
+        {% endfor %}
+    </div>
+</div></section>
+{% endblock %}

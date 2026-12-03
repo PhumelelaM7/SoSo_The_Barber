@@ -1,6 +1,10 @@
 from datetime import datetime, timedelta
 
+from django.core.exceptions import ValidationError
+from django.db import transaction
 from django.utils import timezone
+
+from accounts.models import BarberProfile
 
 from .models import Appointment, BarberSchedule
 
@@ -41,13 +45,17 @@ def get_available_slots(
     schedule_start = schedule.start_time
     schedule_end = schedule.end_time
 
+    # A service without a duration cannot be booked.
+    if not service.duration_minutes:
+        raise ValueError("The service has no duration set.")
+
     # Get the service duration.
     duration = timedelta(minutes=service.duration_minutes)
 
-    # Retrieve existing appointments for this barber, location, and date.
+    # Retrieve the barber's existing appointments on this date at any
+    # location, because a barber cannot be in two places at once.
     appointments = Appointment.objects.filter(
         barber=barber,
-        location=location,
         appointment_date=booking_date,
     ).exclude(
         status__in=["REJECTED", "CANCELLED"],
@@ -89,6 +97,14 @@ def get_available_slots(
 
     available_slots = []
 
+    # Slots that have already started today cannot be booked.
+    now = timezone.localtime()
+    if booking_date < now.date():
+        return []
+    earliest = None
+    if booking_date == now.date():
+        earliest = now.replace(tzinfo=None)
+
     while current_time + duration <= schedule_end_datetime:
 
         # Calculate when this potential appointment would finish.
@@ -107,6 +123,9 @@ def get_available_slots(
                 conflict = True
                 break
 
+        if earliest is not None and current_time <= earliest:
+            conflict = True
+
         # Only return slots that do not conflict.
         if not conflict:
             available_slots.append(
@@ -119,3 +138,55 @@ def get_available_slots(
         )
 
     return available_slots
+
+def create_booking(
+    customer,
+    barber,
+    location,
+    service,
+    booking_date,
+    start_time,
+    customer_notes="",
+):
+    """Create a PENDING booking request after re-checking availability.
+
+    The barber row is locked while checking so two customers cannot
+    take the same slot at the same moment (FR-20). On MariaDB this is a
+    real row lock; SQLite serialises writes anyway.
+    """
+
+    with transaction.atomic():
+        BarberProfile.objects.select_for_update().get(pk=barber.pk)
+
+        if not location.is_active:
+            raise ValidationError("This location is not taking bookings.")
+        if not service.is_active:
+            raise ValidationError("This service is not currently available.")
+        if not barber.active:
+            raise ValidationError("This barber is currently inactive.")
+
+        slots = get_available_slots(barber, location, service, booking_date)
+        if start_time not in slots:
+            raise ValidationError(
+                "That time is no longer available. Please pick another slot."
+            )
+
+        end_time = (
+            datetime.combine(booking_date, start_time)
+            + timedelta(minutes=service.duration_minutes)
+        ).time()
+
+        appointment = Appointment(
+            customer=customer,
+            barber=barber,
+            location=location,
+            service=service,
+            appointment_date=booking_date,
+            start_time=start_time,
+            end_time=end_time,
+            status=Appointment.Status.PENDING,
+            customer_notes=customer_notes,
+        )
+        appointment.full_clean()
+        appointment.save()
+        return appointment
