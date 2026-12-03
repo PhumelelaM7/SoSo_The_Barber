@@ -10,7 +10,13 @@
 
 <header class="navbar">
     <div class="container navbar-container">
-        <a href="{% url 'home' %}" class="logo">SoSo <span>The Barber</span></a>
+        <a href="{% url 'home' %}" class="logo shop-sign">
+            <span class="shop-sign-frame">
+                <span class="logo-word">SoSo</span>
+                <span class="logo-sub">The Barber</span>
+                <span class="logo-tag">Barber Shop</span>
+            </span>
+        </a>
 
         <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Open menu">
         <label for="nav-toggle" class="nav-toggle-label" aria-hidden="true">Menu</label>
@@ -45,6 +51,7 @@
             {% endif %}
         </nav>
     </div>
+    <div class="barber-pole" aria-hidden="true"></div>
 </header>
 
 <main>
@@ -60,9 +67,16 @@
 </main>
 
 <footer id="contact" class="footer">
+    <div class="barber-pole" aria-hidden="true"></div>
     <div class="container footer-content">
         <div class="footer-brand">
-            <a href="{% url 'home' %}" class="logo">SoSo <span>The Barber</span></a>
+            <a href="{% url 'home' %}" class="logo shop-sign">
+                <span class="shop-sign-frame">
+                    <span class="logo-word">SoSo</span>
+                    <span class="logo-sub">The Barber</span>
+                    <span class="logo-tag">Barber Shop</span>
+                </span>
+            </a>
             <p>Precision. Style. Confidence.</p>
         </div>
         <div class="footer-links">

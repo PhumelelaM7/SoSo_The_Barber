@@ -2,8 +2,10 @@
 {% block title %}Owner Dashboard | SoSo The Barber{% endblock %}
 {% block content %}
 <section class="section"><div class="container">
-    <p class="eyebrow">OWNER DASHBOARD</p>
-    <h1>Business overview</h1>
+    <header class="dash-header">
+        <p class="eyebrow">OWNER DASHBOARD</p>
+        <h1>Business overview</h1>
+    </header>
 
     <div class="stats">
         <a class="stat" href="{% url 'owner_appointments' %}?status=PENDING"><strong>{{ counts.pending }}</strong><span>Pending requests</span></a>
