@@ -1,5 +1,7 @@
 # SoSo The Barber
 
+SoSo The Barber is not hosted live yet.
+
 SoSo The Barber is a Django web app for running a barber shop. Customers browse services and request appointments online, barbers approve and manage their bookings and working hours, and the owner manages the business from one dashboard.
 
 The full plan for the project lives in the [`Planning/`](Planning/) folder. This README describes what is built today.
@@ -73,7 +75,7 @@ python manage.py seed_demo        # optional sample data, see below
 python manage.py runserver
 ```
 
-Open http://127.0.0.1:8000/.
+Open `http://127.0.0.1:8000/`.
 
 ## Using MariaDB
 
