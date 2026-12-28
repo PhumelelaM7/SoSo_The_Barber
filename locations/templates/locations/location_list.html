@@ -3,14 +3,14 @@
 {% block content %}
 <section class="section"><div class="container">
     <div class="section-heading">
-        <p class="eyebrow">Find Us</p>
+        <p class="eyebrow eyebrow-icon">{% include "includes/craft_icon.html" with icon="pin" %}Find Us</p>
         <h1>Our <span>Locations</span></h1>
         <p class="section-sub">Open Monday to Saturday, 08:00 to 18:00. Closed on Sunday.</p>
     </div>
     <div class="cards cards-two">
         {% for loc in locations %}
             <article class="card location-card">
-                <span class="location-badge">Shop</span>
+                <span class="location-badge offer-badge">{% include "includes/craft_icon.html" with icon="pin" %}Shop</span>
                 <h3>{{ loc.name }}</h3>
                 <p class="muted">{{ loc.address|linebreaksbr }}</p>
                 <p class="location-hours">Mon to Sat, 08:00 to 18:00 &middot; Sun closed</p>

@@ -1,0 +1,53 @@
+{# Crisp barber craft icon. Usage: {% include "includes/craft_icon.html" with icon="scissors" %} #}
+<svg class="craft-icon{% if icon_class %} {{ icon_class }}{% endif %}" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+{% if icon == "scissors" %}
+    <circle cx="6" cy="6.5" r="2.75"/>
+    <circle cx="6" cy="17.5" r="2.75"/>
+    <path d="M8.4 8.1 20 18.5"/>
+    <path d="M8.4 15.9 20 5.5"/>
+    <path d="M12.6 12h.01"/>
+{% elif icon == "crown" %}
+    <path d="M3.5 17.8h17"/>
+    <path d="M4.2 15.6 6.4 7.6l5.6 4.6 5.6-4.6 2.2 8Z"/>
+    <circle cx="6.4" cy="6" r="1"/>
+    <circle cx="12" cy="4.2" r="1"/>
+    <circle cx="17.6" cy="6" r="1"/>
+{% elif icon == "razor" %}
+    <path d="M3.5 14.2 15.4 4.6c1-.8 2.5-.7 3.4.3l1 1.1c.8.9.7 2.3-.2 3.1L9.2 18.4"/>
+    <path d="M9.2 18.4c-1.6 1.4-3.6 1.9-5.7 1.6l1.4-3.1"/>
+    <path d="M6.6 13.4 16.9 6.3"/>
+{% elif icon == "towel" %}
+    <path d="M4 9.5A2 2 0 0 1 6 7.5h9.5A2 2 0 0 1 17.5 9.5V19a1.5 1.5 0 0 1-1.5 1.5H5.5A1.5 1.5 0 0 1 4 19Z"/>
+    <path d="M7.5 7.5V5.5A2 2 0 0 1 9.5 3.5H18a2 2 0 0 1 2 2v9"/>
+    <path d="M4 12.5h13.5"/>
+    <path d="M20.5 1.8v2.4M19.3 3h2.4"/>
+{% elif icon == "pole" %}
+    <path d="M9 6.5h6v11H9z"/>
+    <path d="M9 10.5 15 7.8M9 14.5l6-2.7M9 17.2l3.4-1.5"/>
+    <path d="M7.5 6.5h9M7.5 17.5h9"/>
+    <path d="M10 4.2a2 2 0 0 1 4 0v2.3h-4zM10 19.8a2 2 0 0 0 4 0v-2.3h-4z"/>
+{% elif icon == "chair" %}
+    <path d="M7 11V6a2.5 2.5 0 0 1 2.5-2.5h5A2.5 2.5 0 0 1 17 6v5"/>
+    <path d="M5 11h14v3.5a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2Z"/>
+    <path d="M4 12.2v2.3M20 12.2v2.3"/>
+    <path d="M12 16.5v3"/>
+    <path d="M8 20.5h8"/>
+{% elif icon == "clipper" %}
+    <rect x="8" y="8" width="8" height="12.5" rx="2"/>
+    <path d="M8.6 8V5.6h6.8V8"/>
+    <path d="M9.4 5.6V3.4M11.1 5.6V3M12.9 5.6V3M14.6 5.6V3.4"/>
+    <path d="M10.5 13.5h3"/>
+    <path d="M19.5 10.5v3M18 12h3"/>
+{% elif icon == "pin" %}
+    <path d="M12 21s6.5-5.4 6.5-10.4a6.5 6.5 0 0 0-13 0C5.5 15.6 12 21 12 21Z"/>
+    <circle cx="12" cy="10.4" r="2.3"/>
+{% elif icon == "phone" %}
+    <path d="M6.6 3.8h2.4l1.3 3.4-1.7 1.2a11.5 11.5 0 0 0 5 5l1.2-1.7 3.4 1.3v2.4c0 .9-.7 1.6-1.6 1.6A14.8 14.8 0 0 1 5 5.4c0-.9.7-1.6 1.6-1.6Z"/>
+{% elif icon == "whatsapp" %}
+    <path d="M4 20.2 5.2 16.6A8.2 8.2 0 1 1 8 19.2Z"/>
+    <path d="M9.2 8.4c.3 2.6 2.2 4.6 4.8 5l1-1.1 1.6.7v1.2c-3.6.6-7.6-3-7.4-6.6h1.2Z"/>
+{% elif icon == "clock" %}
+    <circle cx="12" cy="12" r="8.5"/>
+    <path d="M12 7.5V12l3 1.8"/>
+{% endif %}
+</svg>

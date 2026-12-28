@@ -1464,12 +1464,15 @@ tbody tr.overdue { background: rgba(245, 158, 11, 0.06); }
 }
 .menu-price {
     font-weight: 800;
+    flex-shrink: 0;
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
     min-width: 3.2rem;
     text-align: right;
 }
 .menu-book {
+    flex-shrink: 0;
+    white-space: nowrap;
     padding: 0.3rem 0.8rem;
     border-radius: var(--radius-pill);
     border: 1px solid var(--border-gold);
@@ -1582,4 +1585,516 @@ tbody tr.overdue { background: rgba(245, 158, 11, 0.06); }
     .menu-duration { justify-self: start; }
     .menu-price { justify-self: end; }
     .offer-card { padding: 1.3rem; }
+}
+
+/* =========================================================
+   Barbershop Heritage Pass
+   ========================================================= */
+:root {
+    --brass: #c9a24b;
+    --brass-line: rgba(201, 162, 75, 0.55);
+    --brass-faint: rgba(201, 162, 75, 0.22);
+    --cream: #f3ead2;
+    --oxblood: #6b2230;
+    --leather: #17120d;
+}
+
+/* Razor-thin barber-pole stripe along the top edge of the navbar */
+.navbar::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: repeating-linear-gradient(
+        -55deg,
+        var(--brass) 0 9px,
+        var(--cream) 9px 14px,
+        var(--oxblood) 14px 23px,
+        #1c1c22 23px 28px
+    );
+    opacity: 0.9;
+    pointer-events: none;
+}
+
+/* Craft icons */
+.craft-icon {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    color: var(--gold);
+    vertical-align: middle;
+}
+.eyebrow-icon {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.eyebrow-icon .craft-icon { width: 16px; height: 16px; }
+
+/* Heritage hero: leather grain + warm overhead chair spotlight */
+.hero {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background:
+        radial-gradient(ellipse 46% 62% at 22% -8%, rgba(232, 203, 117, 0.20), rgba(212, 175, 55, 0.06) 45%, transparent 72%),
+        radial-gradient(ellipse 40% 50% at 88% 110%, rgba(107, 34, 48, 0.16), transparent 70%),
+        linear-gradient(180deg, #120f0b 0%, var(--bg) 100%);
+}
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: url("../img/grain.png");
+    background-size: 128px 128px;
+    opacity: 0.16;
+    mix-blend-mode: soft-light;
+    pointer-events: none;
+}
+.hero::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--brass-line), transparent);
+    pointer-events: none;
+}
+.hero-title { letter-spacing: -0.015em; }
+
+.heritage-badge {
+    gap: 0.55rem;
+    padding-left: 0.6rem;
+    background: rgba(23, 18, 13, 0.7);
+    border-color: var(--brass-line);
+    color: var(--cream);
+}
+.heritage-stripe {
+    display: inline-block;
+    width: 8px;
+    height: 18px;
+    border-radius: 999px;
+    border: 1px solid rgba(243, 234, 210, 0.35);
+    background: repeating-linear-gradient(
+        -55deg,
+        var(--brass) 0 3px,
+        var(--cream) 3px 5px,
+        var(--oxblood) 5px 8px,
+        #1c1c22 8px 10px
+    );
+}
+
+/* Brass divider rules with a centered craft emblem */
+.brass-rule {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    width: min(100% - 2rem, 520px);
+    margin: 0 auto;
+    padding: 0.25rem 0;
+    position: relative;
+    z-index: 1;
+}
+.section + .brass-rule,
+.brass-rule + .section { margin-top: 0; }
+.brass-rule-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--brass-line));
+}
+.brass-rule-line:last-child {
+    background: linear-gradient(90deg, var(--brass-line), transparent);
+}
+.brass-rule-emblem {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid var(--brass-faint);
+    background: var(--bg);
+    color: var(--brass);
+}
+.brass-rule-emblem .craft-icon { width: 18px; height: 18px; color: var(--brass); }
+.section-alt + .brass-rule,
+.brass-rule:has(+ .section-alt) { background: transparent; }
+
+/* Menu board */
+.menu-group {
+    position: relative;
+    border-color: var(--brass-faint);
+    background:
+        linear-gradient(180deg, rgba(201, 162, 75, 0.05), transparent 90px),
+        var(--surface);
+    box-shadow: inset 0 0 0 4px rgba(10, 10, 12, 0.35), inset 0 0 0 5px rgba(201, 162, 75, 0.08);
+}
+.menu-group-head {
+    gap: 0.7rem;
+    border-bottom: 1px solid var(--brass-line);
+    position: relative;
+}
+.menu-group-head::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -4px;
+    height: 1px;
+    background: var(--brass-faint);
+}
+.menu-group-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--gold-tint);
+    border: 1px solid var(--border-gold);
+    flex-shrink: 0;
+}
+.menu-group-head .category-heading {
+    flex: 1;
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--cream);
+}
+.menu-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.3rem 0.7rem;
+}
+.menu-row-main {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 100%;
+}
+.menu-leader {
+    flex: 1 1 1.5rem;
+    min-width: 1.25rem;
+    border-bottom: 2px dotted rgba(201, 162, 75, 0.42);
+    transform: translateY(-0.3em);
+}
+.menu-duration { order: 0; }
+.menu-price {
+    color: var(--gold-soft);
+    font-family: var(--font-display);
+    font-size: 1.12rem;
+}
+.menu-book { align-self: center; }
+
+/* VIP membership card */
+.vip-card {
+    position: relative;
+    overflow: hidden;
+    padding: 2rem 1.9rem 1.8rem;
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    background:
+        radial-gradient(ellipse 80% 70% at 100% 0%, rgba(212, 175, 55, 0.18), transparent 65%),
+        linear-gradient(145deg, #1a1610 0%, #0d0c0b 55%, #15120c 100%);
+    box-shadow: var(--shadow-card), inset 0 0 0 6px rgba(10, 10, 12, 0.0), inset 0 1px 0 rgba(243, 234, 210, 0.08);
+}
+.vip-corner {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    border: 0 solid var(--gold);
+    pointer-events: none;
+    opacity: 0.85;
+}
+.vip-corner-tl { top: 10px; left: 10px; border-top-width: 2px; border-left-width: 2px; }
+.vip-corner-tr { top: 10px; right: 10px; border-top-width: 2px; border-right-width: 2px; }
+.vip-corner-bl { bottom: 10px; left: 10px; border-bottom-width: 2px; border-left-width: 2px; }
+.vip-corner-br { bottom: 10px; right: 10px; border-bottom-width: 2px; border-right-width: 2px; }
+.vip-watermark {
+    position: absolute;
+    top: 22px;
+    right: 26px;
+    pointer-events: none;
+    opacity: 0.10;
+    color: var(--gold);
+}
+.vip-watermark .craft-icon { width: 120px; height: 120px; }
+.vip-card .offer-price {
+    font-size: 2.9rem;
+    color: var(--gold);
+    text-shadow: 0 0 24px rgba(212, 175, 55, 0.25);
+}
+.vip-card > *:not(.vip-corner):not(.vip-watermark) { position: relative; z-index: 1; }
+.offer-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+.offer-badge .craft-icon { width: 14px; height: 14px; color: var(--gold-soft); }
+
+.house-call-card {
+    position: relative;
+    overflow: hidden;
+    padding: 2rem 1.9rem 1.8rem;
+    border-color: var(--brass-faint);
+    background:
+        radial-gradient(ellipse 70% 60% at 100% 0%, rgba(201, 162, 75, 0.08), transparent 70%),
+        var(--surface);
+}
+.house-call-watermark {
+    position: absolute;
+    top: 22px;
+    right: 26px;
+    opacity: 0.08;
+    pointer-events: none;
+}
+.house-call-watermark .craft-icon { width: 110px; height: 110px; }
+.house-call-card > *:not(.house-call-watermark) { position: relative; z-index: 1; }
+
+.contact-icon { width: 15px; height: 15px; color: var(--gold-soft); }
+
+/* In The Chair: barbers */
+.barber-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.15rem;
+}
+.barber-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.85rem;
+    padding: 1.75rem 1.5rem 1.5rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--brass-faint);
+    background:
+        radial-gradient(ellipse 70% 45% at 50% 0%, rgba(212, 175, 55, 0.10), transparent 70%),
+        var(--surface);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.barber-card:hover { border-color: var(--brass-line); transform: translateY(-2px); }
+.barber-crest {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 35% 30%, #2a2318, #100e0b 70%);
+    border: 2px solid var(--gold);
+    box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.12), inset 0 0 0 3px rgba(10, 10, 12, 0.6), inset 0 0 0 4px rgba(212, 175, 55, 0.35);
+}
+.barber-crest span {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.55rem;
+    letter-spacing: 0.04em;
+    color: var(--gold-soft);
+}
+.barber-name {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    margin: 0;
+}
+.barber-role {
+    margin: 0.15rem 0 0;
+    color: var(--gold-soft);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+.barber-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+.barber-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 0.76rem;
+    font-weight: 600;
+}
+.barber-tag .craft-icon { width: 13px; height: 13px; }
+.barber-tag-hours { color: var(--muted); }
+.barber-bio {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.92rem;
+}
+.barber-book { margin-top: auto; }
+
+/* Fresh Cuts framing */
+.gallery-item {
+    border: 1px solid rgba(212, 175, 55, 0.38);
+    padding: 5px;
+    background: linear-gradient(160deg, #1c1812, #0e0d0b);
+    box-shadow: var(--shadow-card);
+}
+.gallery-item img { border-radius: 9px; }
+.gallery-item::after {
+    inset: 5px;
+    border-radius: 9px;
+}
+.gallery-item::before {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    z-index: 2;
+    border-radius: 9px;
+    background: linear-gradient(115deg, transparent 35%, rgba(243, 234, 210, 0.16) 48%, transparent 60%);
+    transform: translateX(-120%);
+    transition: transform 0.7s ease;
+    pointer-events: none;
+}
+.gallery-item:hover::before { transform: translateX(120%); }
+.gallery-item:hover {
+    border-color: var(--gold);
+    box-shadow: var(--shadow-card), 0 0 0 1px rgba(212, 175, 55, 0.25);
+}
+
+/* Location cards */
+.location-card { border-color: var(--brass-faint); }
+
+@media (max-width: 900px) {
+    .barber-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+    .menu-row-main { flex: 1 1 100%; }
+    .menu-leader { flex: 1 1 auto; }
+    .vip-card, .house-call-card { padding: 1.7rem 1.3rem 1.4rem; }
+    .vip-watermark .craft-icon, .house-call-watermark .craft-icon { width: 84px; height: 84px; }
+    .brass-rule { width: min(100% - 3rem, 520px); }
+    .heritage-badge { font-size: 0.66rem; letter-spacing: 0.1em; }
+}
+
+/* Keep the Book button on the price line on wider screens (Full Color row). */
+@media (min-width: 641px) {
+    .menu-row { flex-wrap: nowrap; }
+    .menu-row-main { flex: 0 1 auto; }
+}
+
+/* Menu rows as a grid so the price and Book button always share one line. */
+.menu-row {
+    display: grid;
+    grid-template-columns: minmax(0, auto) auto minmax(0.75rem, 1fr) auto auto;
+    align-items: center;
+    flex-wrap: initial;
+}
+.menu-row-main { grid-column: 1; }
+@media (min-width: 641px) {
+    .menu-row { flex-wrap: initial; }
+}
+@media (max-width: 640px) {
+    .menu-row {
+        grid-template-columns: auto minmax(0.75rem, 1fr) auto auto;
+    }
+    .menu-row-main { grid-column: 1 / -1; }
+}
+
+/* =========================================================
+   Barbershop Interior Backdrop (light, with people in the shop)
+   ========================================================= */
+body {
+    background-color: var(--bg);
+    background-image: none;
+}
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+        linear-gradient(180deg, rgba(10, 10, 12, 0.62) 0%, rgba(10, 10, 12, 0.70) 100%),
+        url("../img/barbershop-bg.jpg") center center / cover no-repeat;
+    pointer-events: none;
+}
+.section-alt {
+    background: rgba(12, 11, 10, 0.42);
+}
+.footer {
+    background: rgba(10, 10, 12, 0.72);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+/* Hero: the shop scene clearly visible behind the headline */
+.hero {
+    background:
+        linear-gradient(90deg, rgba(10, 10, 12, 0.62) 0%, rgba(10, 10, 12, 0.46) 46%, rgba(10, 10, 12, 0.34) 100%),
+        linear-gradient(180deg, rgba(10, 10, 12, 0.28) 0%, rgba(10, 10, 12, 0.42) 100%),
+        url("../img/barbershop-bg.jpg") 62% center / cover no-repeat;
+}
+.hero::before {
+    opacity: 0.08;
+}
+.hero-title,
+.hero-text,
+.hero-highlights {
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.75), 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+.hero-text, .hero-highlights { color: #d9d3c6; }
+
+/* Translucent charcoal glass surfaces so the scene shows through lightly */
+.menu-group,
+.card,
+.offer-card,
+.barber-card,
+.about-card,
+.cta-banner,
+.stat,
+.quick-action-card,
+.appointment-card,
+.auth-card,
+.form-card,
+.booking-card,
+.empty-state,
+.table-wrap {
+    background-color: rgba(18, 18, 22, 0.86);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+.menu-group {
+    background-image: linear-gradient(180deg, rgba(201, 162, 75, 0.05), transparent 90px);
+}
+.vip-card {
+    background-color: rgba(16, 14, 10, 0.88);
+    background-image:
+        radial-gradient(ellipse 80% 70% at 100% 0%, rgba(212, 175, 55, 0.18), transparent 65%),
+        linear-gradient(145deg, rgba(26, 22, 16, 0.6) 0%, rgba(13, 12, 11, 0.6) 55%, rgba(21, 18, 12, 0.6) 100%);
+}
+.house-call-card {
+    background-image: radial-gradient(ellipse 70% 60% at 100% 0%, rgba(201, 162, 75, 0.08), transparent 70%);
+}
+.barber-card {
+    background-image: radial-gradient(ellipse 70% 45% at 50% 0%, rgba(212, 175, 55, 0.10), transparent 70%);
+}
+.cta-banner {
+    background-image: radial-gradient(ellipse 65% 80% at 50% 0%, rgba(212, 175, 55, 0.14), transparent 70%);
+}
+.section-heading h2,
+.section-heading h1,
+.section-heading .section-sub,
+.page-header h1 {
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.7);
+}
+
+@media (max-width: 900px) {
+    .hero {
+        background:
+            linear-gradient(180deg, rgba(10, 10, 12, 0.48) 0%, rgba(10, 10, 12, 0.58) 100%),
+            url("../img/barbershop-bg.jpg") 58% center / cover no-repeat;
+    }
 }

@@ -1,6 +1,11 @@
 <div class="offers-grid">
-    <article class="offer-card offer-card-featured">
-        <span class="location-badge">Membership</span>
+    <article class="offer-card offer-card-featured vip-card">
+        <span class="vip-corner vip-corner-tl" aria-hidden="true"></span>
+        <span class="vip-corner vip-corner-tr" aria-hidden="true"></span>
+        <span class="vip-corner vip-corner-bl" aria-hidden="true"></span>
+        <span class="vip-corner vip-corner-br" aria-hidden="true"></span>
+        <span class="vip-watermark" aria-hidden="true">{% include "includes/craft_icon.html" with icon="crown" %}</span>
+        <span class="location-badge offer-badge">{% include "includes/craft_icon.html" with icon="crown" %}VIP Membership</span>
         <h3>Monthly Grooming Membership</h3>
         <p class="offer-price">R250<span>/month</span></p>
         <p class="offer-lead">3 haircuts every month.</p>
@@ -11,18 +16,19 @@
             <li>Proof of payment required.</li>
         </ul>
         <div class="contact-links">
-            <a class="contact-link" href="tel:+27761865013">Call 076 186 5013</a>
-            <a class="contact-link contact-whatsapp" href="https://wa.me/27761865013" target="_blank" rel="noopener">WhatsApp 076 186 5013</a>
+            <a class="contact-link" href="tel:+27761865013">{% include "includes/craft_icon.html" with icon="phone" icon_class="contact-icon" %}Call 076 186 5013</a>
+            <a class="contact-link contact-whatsapp" href="https://wa.me/27761865013" target="_blank" rel="noopener">{% include "includes/craft_icon.html" with icon="whatsapp" icon_class="contact-icon" %}WhatsApp 076 186 5013</a>
         </div>
     </article>
-    <article class="offer-card">
-        <span class="location-badge">House Calls</span>
+    <article class="offer-card house-call-card">
+        <span class="house-call-watermark" aria-hidden="true">{% include "includes/craft_icon.html" with icon="clipper" %}</span>
+        <span class="location-badge offer-badge">{% include "includes/craft_icon.html" with icon="clipper" %}House Calls</span>
         <h3>Cape Town House Calls</h3>
         <p class="offer-lead">House calls available on request across Cape Town.</p>
         <p class="muted">Call or WhatsApp 076 186 5013 to arrange a house call.</p>
         <div class="contact-links">
-            <a class="contact-link" href="tel:+27761865013">Call 076 186 5013</a>
-            <a class="contact-link contact-whatsapp" href="https://wa.me/27761865013" target="_blank" rel="noopener">WhatsApp 076 186 5013</a>
+            <a class="contact-link" href="tel:+27761865013">{% include "includes/craft_icon.html" with icon="phone" icon_class="contact-icon" %}Call 076 186 5013</a>
+            <a class="contact-link contact-whatsapp" href="https://wa.me/27761865013" target="_blank" rel="noopener">{% include "includes/craft_icon.html" with icon="whatsapp" icon_class="contact-icon" %}WhatsApp 076 186 5013</a>
         </div>
     </article>
 </div>

@@ -5,7 +5,7 @@
 <section id="home" class="hero">
     <div class="container hero-grid">
         <div class="hero-copy">
-            <span class="pill-eyebrow">Premium Grooming</span>
+            <span class="pill-eyebrow heritage-badge"><span class="heritage-stripe" aria-hidden="true"></span>Cape Town Barbershop &middot; Langa &amp; CBD</span>
             <h1 class="hero-title">Look Sharp.<br><span>Feel Sharp.</span></h1>
             <p class="hero-text">Professional barbering built around precision, quality and a style that is uniquely yours.</p>
             <div class="hero-actions">
@@ -50,6 +50,8 @@
     </div>
 </section>
 
+{% include "includes/brass_rule.html" with emblem="scissors" %}
+
 <section id="services" class="section">
     <div class="container">
         <div class="section-heading">
@@ -77,6 +79,8 @@
     </div>
 </section>
 
+{% include "includes/brass_rule.html" with emblem="crown" %}
+
 <section id="offers" class="section section-alt">
     <div class="container">
         <div class="section-heading">
@@ -87,11 +91,52 @@
     </div>
 </section>
 
+{% include "includes/brass_rule.html" with emblem="chair" %}
+
+<section id="barbers" class="section">
+    <div class="container">
+        <div class="section-heading">
+            <p class="eyebrow eyebrow-icon">{% include "includes/craft_icon.html" with icon="pole" %}In The Chair</p>
+            <h2>Meet Our <span>Barbers</span></h2>
+            <p class="section-sub">Pick your barber and book a chair at Langa Junction or 55 Plein Street.</p>
+        </div>
+        {% if barbers %}
+            <div class="barber-grid">
+                {% for barber in barbers %}
+                    <article class="barber-card">
+                        <div class="barber-crest" aria-hidden="true"><span>{{ barber.monogram }}</span></div>
+                        <div class="barber-info">
+                            <h3 class="barber-name">{{ barber.name }}</h3>
+                            <p class="barber-role">{{ barber.role }}</p>
+                        </div>
+                        <div class="barber-tags">
+                            {% if barber.branch %}<span class="barber-tag">{% include "includes/craft_icon.html" with icon="pin" %}{{ barber.branch }}</span>{% endif %}
+                            <span class="barber-tag barber-tag-hours">{% include "includes/craft_icon.html" with icon="clock" %}Mon to Sat, 08:00 to 18:00</span>
+                        </div>
+                        {% if barber.bio %}<p class="barber-bio">{{ barber.bio }}</p>{% endif %}
+                        {% if user.is_authenticated and user.role != "CUSTOMER" %}
+                            <a class="btn btn-secondary barber-book" href="{% url 'dashboard' %}">Go to Dashboard</a>
+                        {% else %}
+                            <a class="btn btn-primary barber-book" href="{% url 'book_appointment' %}?barber={{ barber.id }}">Book with {{ barber.first_name }}</a>
+                        {% endif %}
+                    </article>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <p class="muted">Our barbers will be listed here soon.</p>
+            </div>
+        {% endif %}
+    </div>
+</section>
+
+{% include "includes/brass_rule.html" with emblem="scissors" %}
+
 <section id="gallery" class="section section-alt">
     <div class="container">
         <div class="section-heading section-heading-row">
             <div>
-                <p class="eyebrow">From The Chair</p>
+                <p class="eyebrow eyebrow-icon">{% include "includes/craft_icon.html" with icon="scissors" %}From The Chair &middot; @sosodabarber</p>
                 <h2>Fresh Cuts</h2>
             </div>
             <a class="btn btn-secondary" href="https://www.instagram.com/sosodabarber/" target="_blank" rel="noopener">See more on Instagram</a>
@@ -113,6 +158,8 @@
     </div>
 </section>
 
+{% include "includes/brass_rule.html" with emblem="crown" %}
+
 <section id="about" class="section">
     <div class="container">
         <div class="about-card">
@@ -126,17 +173,19 @@
     </div>
 </section>
 
+{% include "includes/brass_rule.html" with emblem="pole" %}
+
 <section id="locations" class="section section-alt">
     <div class="container">
         <div class="section-heading">
-            <p class="eyebrow">Find Us</p>
+            <p class="eyebrow eyebrow-icon">{% include "includes/craft_icon.html" with icon="pin" %}Find Us</p>
             <h2>Our <span>Locations</span></h2>
             <p class="section-sub">Open Monday to Saturday, 08:00 to 18:00. Closed on Sunday.</p>
         </div>
         <div class="cards cards-two">
             {% for loc in locations %}
                 <article class="card location-card">
-                    <span class="location-badge">Shop</span>
+                    <span class="location-badge offer-badge">{% include "includes/craft_icon.html" with icon="pin" %}Shop</span>
                     <h3>{{ loc.name }}</h3>
                     <p class="muted">{{ loc.address|linebreaksbr }}</p>
                     <p class="location-hours">Mon to Sat, 08:00 to 18:00 &middot; Sun closed</p>
