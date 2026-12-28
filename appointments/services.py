@@ -9,8 +9,8 @@ from accounts.models import BarberProfile
 from .models import Appointment, BarberSchedule
 
 
-# The shop operates between 09:00 and 18:00.
-OPENING_TIME = datetime.min.time().replace(hour=9, minute=0)
+# The shop operates Monday to Saturday, 08:00 to 18:00. Sunday closed.
+OPENING_TIME = datetime.min.time().replace(hour=8, minute=0)
 CLOSING_TIME = datetime.min.time().replace(hour=18, minute=0)
 
 
@@ -37,13 +37,13 @@ def get_available_slots(
         is_active=True,
     ).first()
 
-    # No schedule means the barber is unavailable.
-    if schedule is None:
+    # No schedule means the barber is unavailable. Sunday is closed.
+    if schedule is None or day_of_week == BarberSchedule.Weekday.SUNDAY:
         return []
 
-    # Use the barber's scheduled hours.
-    schedule_start = schedule.start_time
-    schedule_end = schedule.end_time
+    # Use the barber's scheduled hours, kept inside shop hours.
+    schedule_start = max(schedule.start_time, OPENING_TIME)
+    schedule_end = min(schedule.end_time, CLOSING_TIME)
 
     # A service without a duration cannot be booked.
     if not service.duration_minutes:

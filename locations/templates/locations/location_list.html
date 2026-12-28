@@ -3,20 +3,35 @@
 {% block content %}
 <section class="section"><div class="container">
     <div class="section-heading">
-        <p class="eyebrow">Find Us</p>
+        <p class="eyebrow eyebrow-icon">{% include "includes/craft_icon.html" with icon="pin" %}Find Us</p>
         <h1>Our <span>Locations</span></h1>
-        <div class="ornament" aria-hidden="true"><span></span></div>
+        <p class="section-sub">Open Monday to Saturday, 08:00 to 18:00. Closed on Sunday.</p>
     </div>
-    <div class="cards">
+    <div class="cards cards-two">
         {% for loc in locations %}
-            <article class="card">
+            <article class="card location-card">
+                <span class="location-badge offer-badge">{% include "includes/craft_icon.html" with icon="pin" %}Shop</span>
                 <h3>{{ loc.name }}</h3>
-                <p>{{ loc.address|linebreaksbr }}</p>
-                <a href="https://www.google.com/maps/search/?api=1&amp;query={{ loc.latitude }},{{ loc.longitude }}" target="_blank" rel="noopener">Open in maps</a>
+                <p class="muted">{{ loc.address|linebreaksbr }}</p>
+                <p class="location-hours">Mon to Sat, 08:00 to 18:00 &middot; Sun closed</p>
+                {% include "includes/shop_contact.html" %}
+                <a class="service-link" href="https://www.google.com/maps/search/?api=1&amp;query={{ loc.latitude }},{{ loc.longitude }}" target="_blank" rel="noopener">Open in maps &rarr;</a>
             </article>
         {% empty %}
-            <p class="muted">No locations listed yet.</p>
+            <div class="empty-state">
+                <p class="muted">No locations listed yet.</p>
+            </div>
         {% endfor %}
     </div>
 </div></section>
+
+<section class="section section-alt">
+    <div class="container">
+        <div class="section-heading">
+            <p class="eyebrow">Membership &amp; House Calls</p>
+            <h2>More Ways To <span>Stay Sharp</span></h2>
+        </div>
+        {% include "includes/offers.html" %}
+    </div>
+</section>
 {% endblock %}

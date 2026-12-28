@@ -85,12 +85,17 @@ class BarberSchedule(models.Model):
         if self.start_time is None or self.end_time is None:
             return
 
-        shop_open = time(9, 0)
+        shop_open = time(8, 0)
         shop_close = time(18, 0)
+
+        if self.day_of_week == self.Weekday.SUNDAY:
+            raise ValidationError(
+                "The shop is closed on Sundays."
+            )
 
         if self.start_time < shop_open:
             raise ValidationError(
-                "A barber cannot start before 09:00."
+                "A barber cannot start before 08:00."
             )
 
         if self.end_time > shop_close:
@@ -244,12 +249,17 @@ class Appointment(models.Model):
     def clean(self):
         """Validate the basic appointment data."""
 
-        shop_open = time(9, 0)
+        shop_open = time(8, 0)
         shop_close = time(18, 0)
+
+        if self.appointment_date and self.appointment_date.weekday() == 6:
+            raise ValidationError(
+                "The shop is closed on Sundays."
+            )
 
         if self.start_time < shop_open:
             raise ValidationError(
-                "An appointment cannot start before 09:00."
+                "An appointment cannot start before 08:00."
             )
 
         if self.end_time > shop_close:

@@ -7,6 +7,23 @@ from accounts.roles import role_required
 
 from .forms import ServiceForm
 from .models import Service, ServiceCategory
+from .ordering import category_sort_key, service_sort_key
+
+
+def grouped_categories(services, category_id=""):
+    """Active services grouped by category, in the shop's menu order."""
+
+    categories = ServiceCategory.objects.prefetch_related(
+        Prefetch("services", queryset=services, to_attr="active_services")
+    )
+    if category_id.isdigit():
+        categories = categories.filter(pk=category_id)
+    grouped = sorted(
+        (c for c in categories if c.active_services), key=category_sort_key
+    )
+    for category in grouped:
+        category.active_services = sorted(category.active_services, key=service_sort_key)
+    return grouped
 
 
 def service_list(request):
@@ -24,18 +41,17 @@ def service_list(request):
             Q(name__icontains=query) | Q(description__icontains=query)
         )
 
-    categories = ServiceCategory.objects.prefetch_related(
-        Prefetch("services", queryset=services, to_attr="active_services")
-    ).order_by("name")
-    if category_id.isdigit():
-        categories = categories.filter(pk=category_id)
+    all_categories = sorted(
+        ServiceCategory.objects.filter(services__is_active=True).distinct(),
+        key=category_sort_key,
+    )
 
     return render(
         request,
         "services/service_list.html",
         {
-            "categories": [c for c in categories if c.active_services],
-            "all_categories": ServiceCategory.objects.order_by("name"),
+            "categories": grouped_categories(services, category_id),
+            "all_categories": all_categories,
             "query": query,
             "category_id": category_id,
         },

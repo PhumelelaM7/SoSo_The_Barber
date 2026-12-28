@@ -2,8 +2,15 @@
 {% block title %}Manage Locations | SoSo The Barber{% endblock %}
 {% block content %}
 <section class="section"><div class="container">
-    <h1>Manage locations</h1>
-    <div class="actions"><a class="btn btn-primary" href="{% url 'location_add' %}">Add a location</a></div>
+    <header class="page-header">
+        <div>
+            <span class="role-pill">Branches</span>
+            <h1>Manage locations</h1>
+        </div>
+        <div class="page-actions">
+            <a class="btn btn-primary" href="{% url 'location_add' %}">Add a location</a>
+        </div>
+    </header>
     <div class="table-wrap"><table>
         <thead><tr><th>Name</th><th>Address</th><th>Status</th><th></th></tr></thead>
         <tbody>

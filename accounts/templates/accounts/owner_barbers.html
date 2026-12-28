@@ -2,15 +2,22 @@
 {% block title %}Barbers | SoSo The Barber{% endblock %}
 {% block content %}
 <section class="section"><div class="container">
-    <h1>Barbers</h1>
-    <div class="actions"><a class="btn btn-primary" href="{% url 'owner_barber_add' %}">Add a barber</a></div>
+    <header class="page-header">
+        <div>
+            <span class="role-pill">Team</span>
+            <h1>Barbers</h1>
+        </div>
+        <div class="page-actions">
+            <a class="btn btn-primary" href="{% url 'owner_barber_add' %}">Add a barber</a>
+        </div>
+    </header>
     <div class="table-wrap"><table>
-        <thead><tr><th>Name</th><th>Username</th><th>Email</th><th>Phone</th><th>Hired</th><th>Status</th><th></th></tr></thead>
+        <thead><tr><th>Name</th><th>Login</th><th>Email</th><th>Phone</th><th>Hired</th><th>Status</th><th></th></tr></thead>
         <tbody>
         {% for b in barbers %}
         <tr>
             <td data-label="Name">{{ b }}</td>
-            <td data-label="Username">{{ b.user.username }}</td>
+            <td data-label="Login">{{ b.user.username|cut:"demo_" }}</td>
             <td data-label="Email">{{ b.user.email }}</td>
             <td data-label="Phone">{{ b.phone_number }}</td>
             <td data-label="Hired">{{ b.hire_date|default:"" }}</td>

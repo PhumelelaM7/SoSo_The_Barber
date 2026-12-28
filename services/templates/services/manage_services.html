@@ -2,11 +2,16 @@
 {% block title %}Manage Services | SoSo The Barber{% endblock %}
 {% block content %}
 <section class="section"><div class="container">
-    <h1>Manage services</h1>
-    <div class="actions">
-        <a class="btn btn-primary" href="{% url 'service_add' %}">Add a service</a>
-        <a class="btn btn-secondary" href="{% url 'admin:services_servicecategory_changelist' %}">Manage categories (admin)</a>
-    </div>
+    <header class="page-header">
+        <div>
+            <span class="role-pill">Catalogue</span>
+            <h1>Manage services</h1>
+        </div>
+        <div class="page-actions">
+            <a class="btn btn-primary" href="{% url 'service_add' %}">Add a service</a>
+            <a class="btn btn-secondary" href="{% url 'admin:services_servicecategory_changelist' %}">Manage categories (admin)</a>
+        </div>
+    </header>
     <div class="table-wrap"><table>
         <thead><tr><th>Name</th><th>Category</th><th>Price</th><th>Duration</th><th>Status</th><th></th></tr></thead>
         <tbody>

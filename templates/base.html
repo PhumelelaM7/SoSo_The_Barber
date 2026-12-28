@@ -6,57 +6,53 @@
     <title>{% block title %}SoSo The Barber{% endblock %}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Oswald:wght@400;500;600;700&family=Playfair+Display:wght@400;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
 
 <header class="navbar">
-    <div class="container navbar-container">
-        {% include "includes/barber_pole.html" with pole_size="sm" %}
-        <div class="navbar-main">
-            <a href="{% url 'home' %}" class="logo shop-sign">
-                <span class="brand-row">
-                    {% include "includes/crown.html" %}
-                    <span class="logo-word">SoSo The Barber</span>
-                    {% include "includes/crown.html" %}
-                </span>
-            </a>
+    <div class="container navbar-inner">
+        <a href="{% url 'home' %}" class="brand">
+            <span class="brand-badge">{% include "includes/crown.html" %}</span>
+            <span class="brand-wordmark">SoSo <span>The Barber</span></span>
+        </a>
 
-            <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Open menu">
-            <label for="nav-toggle" class="nav-toggle-label" aria-hidden="true">Menu</label>
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation menu">
+        <label for="nav-toggle" class="nav-toggle-label" aria-hidden="true">
+            <span class="nav-toggle-bars"><span></span><span></span><span></span></span>
+            <span>Menu</span>
+        </label>
 
-            <nav class="nav-links" aria-label="Main">
-                <a href="{% url 'home' %}">Home</a>
-                <a href="{% url 'service_list' %}">Services</a>
-                <a href="{% url 'location_list' %}">Locations</a>
+        <nav class="nav-links" aria-label="Main">
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'service_list' %}">Services</a>
+            <a href="{% url 'location_list' %}">Locations</a>
 
-                {% if user.is_authenticated %}
-                    {% if user.role == "CUSTOMER" %}
-                        <a href="{% url 'book_appointment' %}">Book</a>
-                        <a href="{% url 'my_appointments' %}">My Appointments</a>
-                        <a href="{% url 'customer_profile' %}">Profile</a>
-                    {% elif user.role == "BARBER" %}
-                        <a href="{% url 'barber_dashboard' %}">Dashboard</a>
-                        <a href="{% url 'barber_schedule' %}">My Schedule</a>
-                    {% elif user.role == "OWNER" %}
-                        <a href="{% url 'owner_dashboard' %}">Dashboard</a>
-                        <a href="{% url 'owner_appointments' %}">Appointments</a>
-                        <a href="{% url 'manage_services' %}">Manage Services</a>
-                        <a href="{% url 'manage_locations' %}">Manage Locations</a>
-                        <a href="{% url 'owner_barbers' %}">Barbers</a>
-                    {% endif %}
-                    <form method="post" action="{% url 'logout' %}" class="logout-form">
-                        {% csrf_token %}
-                        <button type="submit" class="nav-button">Logout</button>
-                    </form>
-                {% else %}
-                    <a href="{% url 'login' %}">Login</a>
-                    <a href="{% url 'register' %}" class="nav-button">Create Account</a>
+            {% if user.is_authenticated %}
+                {% if user.role == "CUSTOMER" %}
+                    <a href="{% url 'book_appointment' %}">Book</a>
+                    <a href="{% url 'my_appointments' %}">My Appointments</a>
+                    <a href="{% url 'customer_profile' %}">Profile</a>
+                {% elif user.role == "BARBER" %}
+                    <a href="{% url 'barber_dashboard' %}">Dashboard</a>
+                    <a href="{% url 'barber_schedule' %}">My Schedule</a>
+                {% elif user.role == "OWNER" %}
+                    <a href="{% url 'owner_dashboard' %}">Dashboard</a>
+                    <a href="{% url 'owner_appointments' %}">Appointments</a>
+                    <a href="{% url 'manage_services' %}">Services Admin</a>
+                    <a href="{% url 'manage_locations' %}">Locations Admin</a>
+                    <a href="{% url 'owner_barbers' %}">Barbers</a>
                 {% endif %}
-            </nav>
-        </div>
-        {% include "includes/barber_pole.html" with pole_size="sm" %}
+                <form method="post" action="{% url 'logout' %}" class="logout-form">
+                    {% csrf_token %}
+                    <button type="submit" class="nav-cta nav-cta-ghost">Logout</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}">Login</a>
+                <a href="{% url 'register' %}" class="nav-cta">Create Account</a>
+            {% endif %}
+        </nav>
     </div>
 </header>
 
@@ -74,17 +70,25 @@
 
 <footer id="contact" class="footer">
     <div class="container">
-        <div class="ornament" aria-hidden="true"><span></span></div>
         <div class="footer-content">
             <div class="footer-brand">
-                <a href="{% url 'home' %}" class="logo shop-sign">
-                    <span class="brand-row">
-                        {% include "includes/crown.html" %}
-                        <span class="logo-word">SoSo The Barber</span>
-                        {% include "includes/crown.html" %}
-                    </span>
+                <a href="{% url 'home' %}" class="brand">
+                    <span class="brand-badge">{% include "includes/crown.html" %}</span>
+                    <span class="brand-wordmark">SoSo <span>The Barber</span></span>
                 </a>
-                <p>Precision. Style. Confidence.</p>
+                <p class="footer-tagline">Precision. Style. Confidence.</p>
+            </div>
+            <div class="footer-contact">
+                <p class="footer-heading">Visit Us</p>
+                <p class="footer-line">Shop 12, Langa Junction, Langa</p>
+                <p class="footer-line">55 Plein Street, Cape Town City Centre</p>
+                <p class="footer-line">Mon to Sat, 08:00 to 18:00 &middot; Sun closed</p>
+            </div>
+            <div class="footer-contact">
+                <p class="footer-heading">Contact</p>
+                <p class="footer-line"><a href="tel:+27761865013">Phone: 076 186 5013</a></p>
+                <p class="footer-line"><a href="https://wa.me/27761865013" target="_blank" rel="noopener">WhatsApp: 076 186 5013</a></p>
+                <p class="footer-line"><a href="https://www.instagram.com/sosodabarber/" target="_blank" rel="noopener">Instagram: @sosodabarber</a></p>
             </div>
             <div class="footer-links">
                 <a href="{% url 'service_list' %}">Services</a>
@@ -97,9 +101,9 @@
                 {% endif %}
             </div>
         </div>
-    </div>
-    <div class="container footer-bottom">
-        <p>&copy; {% now "Y" %} SoSo The Barber. All rights reserved.</p>
+        <div class="footer-bottom">
+            <p>&copy; {% now "Y" %} SoSo The Barber. All rights reserved.</p>
+        </div>
     </div>
 </footer>
 

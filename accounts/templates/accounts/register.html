@@ -1,14 +1,21 @@
 {% extends "base.html" %}
 {% block title %}Create Customer Account | SoSo The Barber{% endblock %}
 {% block content %}
-<section class="section"><div class="container narrow gold-frame">
-    <h1>Create Your Account</h1>
-    <p>Join SoSo The Barber and manage your appointments.</p>
-    <form method="post">
-        {% csrf_token %}
-        {% include "includes/form.html" %}
-        <button type="submit" class="btn btn-primary">Create Account</button>
-    </form>
-    <p>Already have an account? <a href="{% url 'login' %}">Log in</a></p>
-</div></section>
+<section class="section auth-section">
+    <div class="container auth-wrap">
+        <div class="auth-card">
+            <div class="auth-head">
+                <span class="role-pill">Get Started</span>
+                <h1>Create Your Account</h1>
+                <p class="muted">Join SoSo The Barber and manage your appointments.</p>
+            </div>
+            <form method="post" class="stack-form">
+                {% csrf_token %}
+                {% include "includes/form.html" %}
+                <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+            </form>
+            <p class="auth-foot">Already have an account? <a href="{% url 'login' %}">Log in</a></p>
+        </div>
+    </div>
+</section>
 {% endblock %}

@@ -1,48 +1,84 @@
 {% extends "base.html" %}
 {% block title %}Barber Dashboard | SoSo The Barber{% endblock %}
 {% block content %}
-<section class="section"><div class="container gold-frame page-frame">
-    <header class="dash-header">
-        <p class="eyebrow">BARBER DASHBOARD</p>
-        <h1>Welcome, {{ user.first_name|default:user.username }}!</h1>
-        <div class="ornament" aria-hidden="true"><span></span></div>
-    </header>
-    <div class="actions">
-        <a class="btn btn-secondary" href="{% url 'barber_schedule' %}">Manage my schedule</a>
+<section class="section">
+    <div class="container">
+        <header class="page-header">
+            <div>
+                <span class="role-pill">Barber</span>
+                <h1>Welcome, {{ user.first_name|default:user.username }}</h1>
+                <p class="muted">Review booking requests and keep your chair moving.</p>
+            </div>
+            <div class="page-actions">
+                <a class="btn btn-primary" href="{% url 'barber_schedule' %}">Manage my schedule</a>
+            </div>
+        </header>
+
+        <div class="stats stats-compact">
+            <div class="stat">
+                <strong>{{ pending|length }}</strong>
+                <span>Waiting for approval</span>
+            </div>
+            <div class="stat">
+                <strong>{{ upcoming|length }}</strong>
+                <span>Upcoming approved</span>
+            </div>
+            <div class="stat">
+                <strong>{{ overdue|length }}</strong>
+                <span>Needs completion</span>
+            </div>
+        </div>
+
+        <div class="section-block">
+            <div class="block-header">
+                <h2>Waiting for approval</h2>
+                <span class="count-pill">{{ pending|length }}</span>
+            </div>
+            {% if pending %}
+            <div class="table-wrap"><table>
+                <thead><tr><th>Date</th><th>Time</th><th>Customer</th><th>Service</th><th>Location</th><th>Notes</th><th></th></tr></thead>
+                <tbody>
+                {% for a in pending %}
+                <tr>
+                    <td data-label="Date">{{ a.appointment_date|date:"D j M Y" }}</td>
+                    <td data-label="Time">{{ a.start_time|time:"H:i" }} to {{ a.end_time|time:"H:i" }}</td>
+                    <td data-label="Customer">{{ a.customer }}{% if a.customer.phone_number %}<br><small class="muted">{{ a.customer.phone_number }}</small>{% endif %}</td>
+                    <td data-label="Service">{{ a.service }}</td>
+                    <td data-label="Location">{{ a.location }}</td>
+                    <td data-label="Notes"><small class="muted">{{ a.customer_notes|default:"-" }}</small></td>
+                    <td class="row-actions">
+                        <form method="post" action="{% url 'barber_update_appointment' a.pk 'approve' %}">{% csrf_token %}<button class="btn btn-small btn-primary">Approve</button></form>
+                        <form method="post" action="{% url 'barber_update_appointment' a.pk 'reject' %}">{% csrf_token %}<button class="btn btn-small btn-danger">Reject</button></form>
+                    </td>
+                </tr>
+                {% endfor %}
+                </tbody>
+            </table></div>
+            {% else %}
+                <div class="empty-state">
+                    <p class="muted">No booking requests are waiting for approval.</p>
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="section-block">
+            <div class="block-header">
+                <h2>Upcoming approved appointments</h2>
+            </div>
+            {% if upcoming or overdue %}
+            <div class="table-wrap"><table>
+                <thead><tr><th>Date</th><th>Time</th><th>Customer</th><th>Service</th><th>Location</th><th></th></tr></thead>
+                <tbody>
+                {% for a in overdue %}{% include "accounts/_barber_approved_row.html" %}{% endfor %}
+                {% for a in upcoming %}{% include "accounts/_barber_approved_row.html" %}{% endfor %}
+                </tbody>
+            </table></div>
+            {% else %}
+                <div class="empty-state">
+                    <p class="muted">No approved appointments coming up.</p>
+                </div>
+            {% endif %}
+        </div>
     </div>
-
-    <h2>Waiting for approval ({{ pending|length }})</h2>
-    {% if pending %}
-    <div class="table-wrap"><table>
-        <thead><tr><th>Date</th><th>Time</th><th>Customer</th><th>Service</th><th>Location</th><th>Notes</th><th></th></tr></thead>
-        <tbody>
-        {% for a in pending %}
-        <tr>
-            <td data-label="Date">{{ a.appointment_date|date:"D j M Y" }}</td>
-            <td data-label="Time">{{ a.start_time|time:"H:i" }} to {{ a.end_time|time:"H:i" }}</td>
-            <td data-label="Customer">{{ a.customer }}{% if a.customer.phone_number %}<br><small>{{ a.customer.phone_number }}</small>{% endif %}</td>
-            <td data-label="Service">{{ a.service }}</td>
-            <td data-label="Location">{{ a.location }}</td>
-            <td data-label="Notes"><small>{{ a.customer_notes }}</small></td>
-            <td class="row-actions">
-                <form method="post" action="{% url 'barber_update_appointment' a.pk 'approve' %}">{% csrf_token %}<button class="btn btn-small btn-primary">Approve</button></form>
-                <form method="post" action="{% url 'barber_update_appointment' a.pk 'reject' %}">{% csrf_token %}<button class="btn btn-small btn-danger">Reject</button></form>
-            </td>
-        </tr>
-        {% endfor %}
-        </tbody>
-    </table></div>
-    {% else %}<p class="muted">No booking requests are waiting.</p>{% endif %}
-
-    <h2>Upcoming approved appointments</h2>
-    {% if upcoming or overdue %}
-    <div class="table-wrap"><table>
-        <thead><tr><th>Date</th><th>Time</th><th>Customer</th><th>Service</th><th>Location</th><th></th></tr></thead>
-        <tbody>
-        {% for a in overdue %}{% include "accounts/_barber_approved_row.html" %}{% endfor %}
-        {% for a in upcoming %}{% include "accounts/_barber_approved_row.html" %}{% endfor %}
-        </tbody>
-    </table></div>
-    {% else %}<p class="muted">No approved appointments coming up.</p>{% endif %}
-</div></section>
+</section>
 {% endblock %}

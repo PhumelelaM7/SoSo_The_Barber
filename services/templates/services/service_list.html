@@ -2,41 +2,43 @@
 {% block title %}Services | SoSo The Barber{% endblock %}
 {% block content %}
 <section class="section"><div class="container">
-    <div class="section-heading">
-        <p class="eyebrow">Our Services</p>
-        <h1>Built Around <span>Your Style</span></h1>
-        <div class="ornament" aria-hidden="true"><span></span></div>
-    </div>
-
-    <form method="get" class="filters">
-        <input type="search" name="q" value="{{ query }}" placeholder="Search services" aria-label="Search services">
-        <select name="category" aria-label="Category">
-            <option value="">All categories</option>
-            {% for c in all_categories %}<option value="{{ c.pk }}"{% if c.pk|stringformat:"s" == category_id %} selected{% endif %}>{{ c.name }}</option>{% endfor %}
-        </select>
-        <button class="btn btn-small btn-secondary">Search</button>
-    </form>
-
-    {% for category in categories %}
-        <h2>{{ category.name }}</h2>
-        <div class="services-grid">
-            {% for service in category.active_services %}
-                <article class="service-card">
-                    {% if service.image %}<img src="{{ service.image.url }}" alt="{{ service.name }}" class="service-image">{% endif %}
-                    <div class="icon-badge">{{ forloop.counter|stringformat:"02d" }}</div>
-                    <h3>{{ service.name }}</h3>
-                    {% if service.description %}<p>{{ service.description }}</p>{% endif %}
-                    <p class="service-meta">R{{ service.price }} &middot; {{ service.duration_minutes }} min</p>
-                    {% if not user.is_authenticated %}
-                        <a class="btn btn-small btn-primary" href="{% url 'register' %}">Create an account to book</a>
-                    {% elif user.role == "CUSTOMER" %}
-                        <a class="btn btn-small btn-primary" href="{% url 'book_appointment' %}?service={{ service.pk }}">Book</a>
-                    {% endif %}
-                </article>
-            {% endfor %}
+    <header class="page-header">
+        <div>
+            <p class="eyebrow">Our Services</p>
+            <h1>Built Around <span>Your Style</span></h1>
+            <p class="muted">Open Monday to Saturday, 08:00 to 18:00. Closed on Sunday.</p>
         </div>
-    {% empty %}
-        <p class="muted">No services match your search.</p>
-    {% endfor %}
+        <form method="get" class="filters">
+            <input type="search" name="q" value="{{ query }}" placeholder="Search services" aria-label="Search services">
+            <button class="btn btn-small btn-secondary">Search</button>
+        </form>
+    </header>
+
+    <nav class="category-pills" aria-label="Filter by category">
+        <a class="category-pill{% if not category_id %} is-active{% endif %}" href="{% url 'service_list' %}{% if query %}?q={{ query|urlencode }}{% endif %}">All</a>
+        {% for c in all_categories %}
+            <a class="category-pill{% if c.pk|stringformat:"s" == category_id %} is-active{% endif %}" href="?category={{ c.pk }}{% if query %}&amp;q={{ query|urlencode }}{% endif %}">{{ c.name }}</a>
+        {% endfor %}
+    </nav>
+
+    {% if categories %}
+        <div class="menu-groups">
+            {% include "includes/service_menu.html" %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <p class="muted">No services match your search.</p>
+        </div>
+    {% endif %}
 </div></section>
+
+<section class="section section-alt">
+    <div class="container">
+        <div class="section-heading">
+            <p class="eyebrow">Membership &amp; House Calls</p>
+            <h2>More Ways To <span>Stay Sharp</span></h2>
+        </div>
+        {% include "includes/offers.html" %}
+    </div>
+</section>
 {% endblock %}

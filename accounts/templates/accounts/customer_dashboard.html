@@ -1,33 +1,47 @@
 {% extends "base.html" %}
 {% block title %}Customer Dashboard | SoSo The Barber{% endblock %}
 {% block content %}
-<section class="section"><div class="container gold-frame page-frame">
-    <header class="dash-header">
-        <p class="eyebrow">CUSTOMER DASHBOARD</p>
-        <h1>Welcome, {{ user.first_name|default:user.username }}!</h1>
-        <div class="ornament" aria-hidden="true"><span></span></div>
-    </header>
+<section class="section">
+    <div class="container">
+        <header class="page-header">
+            <div>
+                <span class="role-pill">Customer</span>
+                <h1>Welcome, {{ user.first_name|default:user.username }}</h1>
+                <p class="muted">Manage your upcoming cuts and book your next slot.</p>
+            </div>
+            <div class="page-actions">
+                <a class="btn btn-primary" href="{% url 'book_appointment' %}">Book an appointment</a>
+                <a class="btn btn-secondary" href="{% url 'my_appointments' %}">All appointments</a>
+                <a class="btn btn-secondary" href="{% url 'customer_profile' %}">Profile</a>
+            </div>
+        </header>
 
-    <div class="actions">
-        <a class="btn btn-primary" href="{% url 'book_appointment' %}">Book an appointment</a>
-        <a class="btn btn-secondary" href="{% url 'my_appointments' %}">All my appointments</a>
-        <a class="btn btn-secondary" href="{% url 'customer_profile' %}">My profile</a>
-    </div>
-
-    <h2>Coming up</h2>
-    {% if upcoming %}
-        <div class="cards">
-        {% for a in upcoming %}
-            <article class="card">
-                <h3>{{ a.service }}</h3>
-                <p>{{ a.appointment_date|date:"D j M Y" }}, {{ a.start_time|time:"H:i" }} to {{ a.end_time|time:"H:i" }}</p>
-                <p>With {{ a.barber }} at {{ a.location }}</p>
-                <span class="status status-{{ a.status|lower }}">{{ a.get_status_display }}</span>
-            </article>
-        {% endfor %}
+        <div class="section-block">
+            <div class="block-header">
+                <h2>Coming up</h2>
+                {% if upcoming %}<span class="count-pill">{{ upcoming|length }}</span>{% endif %}
+            </div>
+            {% if upcoming %}
+                <div class="cards">
+                {% for a in upcoming %}
+                    <article class="card appointment-card">
+                        <div class="card-top">
+                            <h3>{{ a.service }}</h3>
+                            <span class="status status-{{ a.status|lower }}">{{ a.get_status_display }}</span>
+                        </div>
+                        <p class="appt-datetime">{{ a.appointment_date|date:"D j M Y" }} &middot; {{ a.start_time|time:"H:i" }} to {{ a.end_time|time:"H:i" }}</p>
+                        <p class="muted">With {{ a.barber }} at {{ a.location }}</p>
+                    </article>
+                {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <h3>No upcoming appointments</h3>
+                    <p class="muted">Ready for your next fresh cut? Pick a service, barber and time in seconds.</p>
+                    <a class="btn btn-primary" href="{% url 'book_appointment' %}">Book your next cut</a>
+                </div>
+            {% endif %}
         </div>
-    {% else %}
-        <p class="muted">You have no upcoming appointments.</p>
-    {% endif %}
-</div></section>
+    </div>
+</section>
 {% endblock %}
