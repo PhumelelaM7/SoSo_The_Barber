@@ -1,42 +1,76 @@
 {% extends "base.html" %}
 {% block title %}Book an Appointment | SoSo The Barber{% endblock %}
 {% block content %}
-<section class="section"><div class="container narrow">
-    <p class="eyebrow">BOOK AN APPOINTMENT</p>
-    <h1>Request a booking</h1>
-    <p class="muted">Choose where, what, who and when. Your barber approves the request before it is confirmed.</p>
+<section class="section">
+    <div class="container booking-wrap">
+        <header class="booking-header">
+            <span class="role-pill">Book an Appointment</span>
+            <h1>Request a booking</h1>
+            <p class="muted">Choose where, what, who and when. Your barber approves the request before it is confirmed.</p>
+        </header>
 
-    <form method="get" class="card">
-        {% include "includes/form.html" %}
-        <button type="submit" class="btn btn-primary">Show available times</button>
-    </form>
+        <ol class="booking-steps" aria-label="Booking progress">
+            <li class="step {% if slots is not None %}step-done{% else %}step-active{% endif %}">
+                <span class="step-num">1</span>
+                <span class="step-label">Choose details</span>
+            </li>
+            <li class="step {% if slots is not None %}step-active{% endif %}">
+                <span class="step-num">2</span>
+                <span class="step-label">Pick a time</span>
+            </li>
+            <li class="step">
+                <span class="step-num">3</span>
+                <span class="step-label">Send request</span>
+            </li>
+        </ol>
 
-    {% if slots is not None %}
-        <div class="card">
-            <h2>Available times</h2>
-            {% if slots %}
-                <form method="post">
-                    {% csrf_token %}
-                    <input type="hidden" name="location" value="{{ form.cleaned_data.location.pk }}">
-                    <input type="hidden" name="service" value="{{ form.cleaned_data.service.pk }}">
-                    <input type="hidden" name="barber" value="{{ form.cleaned_data.barber.pk }}">
-                    <input type="hidden" name="date" value="{{ form.cleaned_data.date|date:'Y-m-d' }}">
-                    <p>{{ form.cleaned_data.service }} ({{ form.cleaned_data.service.duration_minutes }} min, R{{ form.cleaned_data.service.price }}) with {{ form.cleaned_data.barber }} at {{ form.cleaned_data.location }} on {{ form.cleaned_data.date|date:"D j M Y" }}</p>
-                    <div class="slots">
-                        {% for slot in slots %}
-                            <label class="slot"><input type="radio" name="start_time" value="{{ slot|time:'H:i' }}" required> {{ slot|time:"H:i" }}</label>
-                        {% endfor %}
+        <form method="get" class="form-card booking-card">
+            <div class="card-section-title">
+                <span class="step-chip">Step 1</span>
+                <h2>Service, Barber &amp; Date</h2>
+            </div>
+            <div class="booking-fields">
+                {% include "includes/form.html" %}
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Show available times</button>
+        </form>
+
+        {% if slots is not None %}
+            <div class="form-card booking-card">
+                <div class="card-section-title">
+                    <span class="step-chip">Step 2</span>
+                    <h2>Available times</h2>
+                </div>
+                {% if slots %}
+                    <div class="booking-summary">
+                        <strong>{{ form.cleaned_data.service }}</strong>
+                        <span>{{ form.cleaned_data.service.duration_minutes }} min &middot; R{{ form.cleaned_data.service.price }}</span>
+                        <span class="muted">With {{ form.cleaned_data.barber }} at {{ form.cleaned_data.location }} on {{ form.cleaned_data.date|date:"D j M Y" }}</span>
                     </div>
-                    <div class="field">
-                        <label for="id_customer_notes">Notes for the barber (optional)</label>
-                        {{ notes_form.customer_notes }}
+                    <form method="post" class="stack-form">
+                        {% csrf_token %}
+                        <input type="hidden" name="location" value="{{ form.cleaned_data.location.pk }}">
+                        <input type="hidden" name="service" value="{{ form.cleaned_data.service.pk }}">
+                        <input type="hidden" name="barber" value="{{ form.cleaned_data.barber.pk }}">
+                        <input type="hidden" name="date" value="{{ form.cleaned_data.date|date:'Y-m-d' }}">
+                        <div class="slots">
+                            {% for slot in slots %}
+                                <label class="slot"><input type="radio" name="start_time" value="{{ slot|time:'H:i' }}" required><span>{{ slot|time:"H:i" }}</span></label>
+                            {% endfor %}
+                        </div>
+                        <div class="field">
+                            <label for="id_customer_notes">Notes for the barber (optional)</label>
+                            {{ notes_form.customer_notes }}
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Send booking request</button>
+                    </form>
+                {% else %}
+                    <div class="empty-state">
+                        <p class="muted">No free times for this barber at this location on that day. Try another date or barber.</p>
                     </div>
-                    <button type="submit" class="btn btn-primary">Send booking request</button>
-                </form>
-            {% else %}
-                <p class="muted">No free times for this barber at this location on that day. Try another date or barber.</p>
-            {% endif %}
-        </div>
-    {% endif %}
-</div></section>
+                {% endif %}
+            </div>
+        {% endif %}
+    </div>
+</section>
 {% endblock %}

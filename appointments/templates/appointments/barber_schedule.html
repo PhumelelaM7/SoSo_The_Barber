@@ -2,8 +2,14 @@
 {% block title %}My Schedule | SoSo The Barber{% endblock %}
 {% block content %}
 <section class="section"><div class="container">
-    <h1>My schedule</h1>
-    <p class="muted">Customers can only book you on the days, hours and locations listed here. Shop hours are 09:00 to 18:00.</p>
+    <header class="page-header">
+        <div>
+            <span class="role-pill">Availability</span>
+            <h1>My schedule</h1>
+            <p class="muted">Customers can only book you on the days, hours and locations listed here. Shop hours are 09:00 to 18:00.</p>
+        </div>
+    </header>
+
     <div class="table-wrap"><table>
         <thead><tr><th>Day</th><th>Hours</th><th>Location</th><th>Status</th><th></th></tr></thead>
         <tbody>
@@ -12,7 +18,7 @@
             <td data-label="Day">{{ s.get_day_of_week_display }}</td>
             <td data-label="Hours">{{ s.start_time|time:"H:i" }} to {{ s.end_time|time:"H:i" }}</td>
             <td data-label="Location">{{ s.location }}</td>
-            <td data-label="Status">{% if s.is_active %}Active{% else %}Off{% endif %}</td>
+            <td data-label="Status">{% if s.is_active %}<span class="status status-approved">Active</span>{% else %}<span class="status status-cancelled">Off</span>{% endif %}</td>
             <td class="row-actions">
                 <a class="btn btn-small btn-secondary" href="{% url 'barber_schedule_edit' s.pk %}">Edit</a>
                 <form method="post" action="{% url 'barber_schedule_delete' s.pk %}">{% csrf_token %}<button class="btn btn-small btn-danger">Remove</button></form>
@@ -23,12 +29,12 @@
         </tbody>
     </table></div>
 
-    <div class="card narrow">
+    <div class="form-card narrow" style="margin-top: 2rem;">
         <h2>Add a working day</h2>
-        <form method="post">
+        <form method="post" class="stack-form">
             {% csrf_token %}
             {% include "includes/form.html" %}
-            <button type="submit" class="btn btn-primary">Add</button>
+            <button type="submit" class="btn btn-primary">Add working day</button>
         </form>
     </div>
 </div></section>

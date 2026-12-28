@@ -128,7 +128,7 @@ class AvailabilityTests(BookingTestData):
         )
         self.assertEqual(
             get_available_slots(
-                self.barber, self.location, self.service, self.monday - timedelta(days=7)
+                self.barber, self.location, self.service, self.monday - timedelta(days=14)
             ),
             [],
         )

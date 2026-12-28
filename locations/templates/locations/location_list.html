@@ -5,17 +5,19 @@
     <div class="section-heading">
         <p class="eyebrow">Find Us</p>
         <h1>Our <span>Locations</span></h1>
-        <div class="ornament" aria-hidden="true"><span></span></div>
     </div>
     <div class="cards">
         {% for loc in locations %}
-            <article class="card">
+            <article class="card location-card">
+                <span class="location-badge">Shop</span>
                 <h3>{{ loc.name }}</h3>
-                <p>{{ loc.address|linebreaksbr }}</p>
-                <a href="https://www.google.com/maps/search/?api=1&amp;query={{ loc.latitude }},{{ loc.longitude }}" target="_blank" rel="noopener">Open in maps</a>
+                <p class="muted">{{ loc.address|linebreaksbr }}</p>
+                <a class="service-link" href="https://www.google.com/maps/search/?api=1&amp;query={{ loc.latitude }},{{ loc.longitude }}" target="_blank" rel="noopener">Open in maps &rarr;</a>
             </article>
         {% empty %}
-            <p class="muted">No locations listed yet.</p>
+            <div class="empty-state">
+                <p class="muted">No locations listed yet.</p>
+            </div>
         {% endfor %}
     </div>
 </div></section>
