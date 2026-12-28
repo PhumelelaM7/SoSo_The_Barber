@@ -302,7 +302,7 @@ class BarberActionTests(BookingTestData):
         )
         self.assertEqual(response.status_code, 200)
 
-        # Hours outside 09:00 to 18:00 are refused.
+        # Hours outside 08:00 to 18:00 are refused.
         response = self.client.post(
             url,
             {
@@ -336,3 +336,46 @@ class OwnerAppointmentTests(BookingTestData):
     def test_customer_cannot_see_all_appointments(self):
         self.client.login(username="testcustomer", password=PASSWORD)
         self.assertEqual(self.client.get(reverse("owner_appointments")).status_code, 403)
+
+
+class ShopHoursTests(BookingTestData):
+    def test_slots_can_start_at_08(self):
+        self.schedule.start_time = time(8, 0)
+        self.schedule.save()
+        slots = get_available_slots(self.barber, self.location, self.service, self.monday)
+        self.assertEqual(slots[0], time(8, 0))
+
+    def test_schedule_before_08_is_refused(self):
+        schedule = BarberSchedule(
+            barber=self.barber,
+            location=self.location,
+            day_of_week=BarberSchedule.Weekday.TUESDAY,
+            start_time=time(7, 30),
+            end_time=time(12, 0),
+        )
+        with self.assertRaises(ValidationError):
+            schedule.full_clean()
+
+    def test_sunday_schedule_is_refused(self):
+        schedule = BarberSchedule(
+            barber=self.barber,
+            location=self.location,
+            day_of_week=BarberSchedule.Weekday.SUNDAY,
+            start_time=time(8, 0),
+            end_time=time(18, 0),
+        )
+        with self.assertRaises(ValidationError):
+            schedule.full_clean()
+
+    def test_sunday_has_no_slots_even_with_a_schedule(self):
+        BarberSchedule.objects.create(
+            barber=self.barber,
+            location=self.location,
+            day_of_week=BarberSchedule.Weekday.SUNDAY,
+            start_time=time(9, 0),
+            end_time=time(17, 0),
+        )
+        sunday = self.monday + timedelta(days=6)
+        self.assertEqual(
+            get_available_slots(self.barber, self.location, self.service, sunday), []
+        )

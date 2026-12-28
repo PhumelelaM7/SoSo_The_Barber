@@ -25,9 +25,9 @@ class ServiceCatalogueTests(TestCase):
     def test_search_and_category_filter(self):
         response = self.client.get(reverse("service_list"), {"q": "beard"})
         self.assertContains(response, "Beard Trim")
-        self.assertNotContains(response, "<h3>Fade</h3>")
+        self.assertNotContains(response, '<h3 class="menu-name">Fade</h3>')
         response = self.client.get(reverse("service_list"), {"category": self.cuts.pk})
-        self.assertContains(response, "<h3>Fade</h3>")
+        self.assertContains(response, '<h3 class="menu-name">Fade</h3>')
         self.assertNotContains(response, "Beard Trim")
 
     def test_home_page_lists_active_services(self):

@@ -12,12 +12,12 @@
         </div>
     </header>
     <div class="table-wrap"><table>
-        <thead><tr><th>Name</th><th>Username</th><th>Email</th><th>Phone</th><th>Hired</th><th>Status</th><th></th></tr></thead>
+        <thead><tr><th>Name</th><th>Login</th><th>Email</th><th>Phone</th><th>Hired</th><th>Status</th><th></th></tr></thead>
         <tbody>
         {% for b in barbers %}
         <tr>
             <td data-label="Name">{{ b }}</td>
-            <td data-label="Username">{{ b.user.username }}</td>
+            <td data-label="Login">{{ b.user.username|cut:"demo_" }}</td>
             <td data-label="Email">{{ b.user.email }}</td>
             <td data-label="Phone">{{ b.phone_number }}</td>
             <td data-label="Hired">{{ b.hire_date|default:"" }}</td>

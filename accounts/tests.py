@@ -1,11 +1,14 @@
 """Tests for registration, login redirects, role access and demo data."""
 
+from datetime import time
 from io import StringIO
 
 from django.core.management import call_command
 from django.test import TestCase
 from django.urls import reverse
 
+from locations.models import StoreLocation
+from appointments.models import BarberSchedule
 from accounts.models import BarberProfile, CustomerProfile, User
 from appointments.models import BarberSchedule
 from services.models import Service
@@ -168,6 +171,19 @@ class SeedDemoTests(TestCase):
         for _ in range(2):
             call_command("seed_demo", password="x-demo-pass-1", stdout=StringIO())
         self.assertEqual(User.objects.filter(username__startswith="demo_").count(), 3)
-        self.assertEqual(Service.objects.count(), 4)
-        self.assertEqual(BarberSchedule.objects.count(), 6)
+        self.assertEqual(Service.objects.filter(is_active=True).count(), 20)
+        self.assertEqual(StoreLocation.objects.filter(is_active=True).count(), 2)
+        self.assertFalse(StoreLocation.objects.filter(name="Demo Shop").exists())
+        self.assertEqual(BarberSchedule.objects.count(), 18)
+        self.assertEqual(
+            set(BarberSchedule.objects.values_list("start_time", flat=True)), {time(8, 0)}
+        )
+        self.assertFalse(
+            BarberSchedule.objects.filter(
+                day_of_week=BarberSchedule.Weekday.SUNDAY
+            ).exists()
+        )
+        customer = User.objects.get(username="demo_customer")
+        self.assertEqual(customer.get_full_name(), "Thabo Mokoena")
+        self.assertEqual(customer.customer_profile.phone_number, "072 415 8920")
         self.assertTrue(self.client.login(username="demo_customer", password="x-demo-pass-1"))

@@ -40,7 +40,7 @@ The full plan for the project lives in the [`Planning/`](Planning/) folder. This
 
 **Booking rules**
 - Free slots come from the barber's schedule for that location and day, in 15 minute steps
-- The shop is open 09:00 to 18:00 and a service must finish by the end of the barber's shift
+- The shop is open Monday to Saturday, 08:00 to 18:00, and closed on Sunday. A service must finish by the end of the barber's shift
 - Pending and approved appointments block their time. Rejected and cancelled ones free it.
 - A barber cannot be booked at two locations at the same time
 - Times that have already passed today are not offered
@@ -108,16 +108,17 @@ MariaDB is the default when `DB_ENGINE` is not set.
 
 See `.env.example`. Never commit your real `.env`.
 
-## Demo data and logins
+## Shop data and test logins
 
-`python manage.py seed_demo` creates placeholder data you can edit or delete:
+`python manage.py seed_demo` loads the shop data:
 
-- `demo_owner` (Owner, also a Django admin superuser)
-- `demo_barber` (Barber, working Monday to Friday 09:00 to 17:00 and Saturday 09:00 to 14:00 at "Demo Shop")
-- `demo_customer` (Customer)
-- Four sample services in four categories
+- Two branches: Langa Junction (Shop 12, 12 Sandile Rd, Langa) and Cape Town CBD (55 Plein Street)
+- The 20 services and prices, in four categories: Cuts & Shaves, Kids & Specials, Beard & Grooming, Extras
+- `demo_owner` (Owner Soso M., also a Django admin superuser)
+- `demo_barber` (Soso M., lead barber at Langa Junction), `siya_barber` (Siya Ndlovu, Langa Junction) and `lunga_barber` (Lunga Mthembu, 55 Plein Street), each working Monday to Saturday 08:00 to 18:00
+- `demo_customer` (Customer Thabo Mokoena)
 
-All three users share one password. Pass it with `--password`, or set `DEMO_PASSWORD`. If you give neither, a random password is generated and printed once. Running the command again is safe and resets the demo passwords. Only use it on a development database.
+The test logins share one password. Pass it with `--password`, or set `DEMO_PASSWORD`. If you give neither, a random password is generated and printed once. Running the command again is safe and resets the test login passwords. Only use it on a development database.
 
 To create your own owner account instead, run `python manage.py createsuperuser` and set the role to Owner in the admin.
 
@@ -127,7 +128,7 @@ To create your own owner account instead, run `python manage.py createsuperuser`
 python manage.py test
 ```
 
-The tests cover free slot calculation, the booking flow, cancelling, barber approve, reject and complete, schedule management, role access on every dashboard and management page, registration and the customer profile, owner management of barbers, services and locations, and the demo data command.
+The tests cover free slot calculation, the booking flow, cancelling, barber approve, reject and complete, schedule management, role access on every dashboard and management page, registration and the customer profile, owner management of barbers, services and locations, and the shop data command.
 
 ## Project structure
 

@@ -55,34 +55,35 @@
         <div class="section-heading">
             <p class="eyebrow">Our Services</p>
             <h2>Built Around <span>Your Style</span></h2>
-            <p class="section-sub">From classic cuts to modern styles, every haircut is finished with attention to detail.</p>
+            <p class="section-sub">Cuts, shaves, kids' cuts, beard work and grooming. Open Monday to Saturday, 08:00 to 18:00.</p>
         </div>
-        <div class="services-grid">
-            {% for service in services %}
-                <article class="service-card">
-                    <div class="service-card-top">
-                        <h3>{{ service.name }}</h3>
-                        <span class="duration-pill">{{ service.duration_minutes }} min</span>
-                    </div>
-                    {% if service.description %}<p class="service-desc">{{ service.description|truncatewords:20 }}</p>{% endif %}
-                    <div class="service-card-footer">
-                        <span class="service-price">R{{ service.price }}</span>
-                        {% if user.is_authenticated and user.role == "CUSTOMER" %}
-                            <a href="{% url 'book_appointment' %}?service={{ service.pk }}" class="service-link">Book &rarr;</a>
-                        {% else %}
-                            <a href="{% url 'service_list' %}" class="service-link">Details &rarr;</a>
-                        {% endif %}
-                    </div>
-                </article>
-            {% empty %}
-                <div class="empty-state">
-                    <p class="muted">Services will be listed here soon.</p>
-                </div>
-            {% endfor %}
-        </div>
+        {% if categories %}
+            <nav class="category-pills" aria-label="Service categories">
+                {% for category in categories %}
+                    <a class="category-pill" href="#category-{{ category.pk }}">{{ category.name }} <span>{{ category.active_services|length }}</span></a>
+                {% endfor %}
+            </nav>
+            <div class="menu-groups">
+                {% include "includes/service_menu.html" %}
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <p class="muted">Services will be listed here soon.</p>
+            </div>
+        {% endif %}
         <div class="section-footer">
             <a href="{% url 'service_list' %}" class="btn btn-secondary">See all services</a>
         </div>
+    </div>
+</section>
+
+<section id="offers" class="section section-alt">
+    <div class="container">
+        <div class="section-heading">
+            <p class="eyebrow">Membership &amp; House Calls</p>
+            <h2>More Ways To <span>Stay Sharp</span></h2>
+        </div>
+        {% include "includes/offers.html" %}
     </div>
 </section>
 
@@ -118,8 +119,8 @@
             <div class="about-text">
                 <p class="eyebrow">About SoSo</p>
                 <h2>More Than <span>A Haircut</span></h2>
-                <p>SoSo The Barber is built around the belief that a great haircut is about more than appearance.</p>
-                <p>It's about confidence, consistency and leaving the chair feeling ready for whatever comes next.</p>
+                <p>SoSo started out cutting student hair at the CPUT Cape Town Campus, then grew through Instagram across the Cape Town CBD.</p>
+                <p>Today SoSo The Barber serves clients from Shop 12 at Langa Junction and from 55 Plein Street in the Cape Town City Centre, with house calls across Cape Town on request.</p>
             </div>
         </div>
     </div>
@@ -130,13 +131,17 @@
         <div class="section-heading">
             <p class="eyebrow">Find Us</p>
             <h2>Our <span>Locations</span></h2>
+            <p class="section-sub">Open Monday to Saturday, 08:00 to 18:00. Closed on Sunday.</p>
         </div>
-        <div class="cards">
+        <div class="cards cards-two">
             {% for loc in locations %}
                 <article class="card location-card">
                     <span class="location-badge">Shop</span>
                     <h3>{{ loc.name }}</h3>
                     <p class="muted">{{ loc.address|linebreaksbr }}</p>
+                    <p class="location-hours">Mon to Sat, 08:00 to 18:00 &middot; Sun closed</p>
+                    {% include "includes/shop_contact.html" %}
+                    <a class="service-link" href="https://www.google.com/maps/search/?api=1&amp;query={{ loc.latitude }},{{ loc.longitude }}" target="_blank" rel="noopener">Open in maps &rarr;</a>
                 </article>
             {% empty %}
                 <div class="empty-state">

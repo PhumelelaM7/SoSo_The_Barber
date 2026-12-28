@@ -1,0 +1,25 @@
+{% for category in categories %}
+    <div class="menu-group" id="category-{{ category.pk }}">
+        <div class="menu-group-head">
+            <h3 class="category-heading">{{ category.name }}</h3>
+            <span class="count-pill">{{ category.active_services|length }}</span>
+        </div>
+        <ul class="menu-list">
+            {% for service in category.active_services %}
+                <li class="menu-row">
+                    <div class="menu-row-main">
+                        <h3 class="menu-name">{{ service.name }}</h3>
+                        {% if service.description %}<p class="menu-desc">{{ service.description }}</p>{% endif %}
+                    </div>
+                    <span class="menu-duration">{{ service.duration_minutes }} min</span>
+                    <span class="menu-price">{% if service.name == "Full Color" %}From {% endif %}R{{ service.price|floatformat:0 }}</span>
+                    {% if not user.is_authenticated %}
+                        <a class="menu-book" href="{% url 'register' %}" aria-label="Create an account to book {{ service.name }}">Book</a>
+                    {% elif user.role == "CUSTOMER" %}
+                        <a class="menu-book" href="{% url 'book_appointment' %}?service={{ service.pk }}" aria-label="Book {{ service.name }}">Book</a>
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+{% endfor %}
